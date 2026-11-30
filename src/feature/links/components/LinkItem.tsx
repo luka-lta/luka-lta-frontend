@@ -1,17 +1,16 @@
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
-import * as Icons from "react-icons/fa"
 import { LinkItemTypeSchema } from "@/feature/links/schema/linktreeSchema"
+import { LINK_ICONS } from "@/feature/links/icons"
 
 interface LinkItemProps {
     link: LinkItemTypeSchema
     index: number
 }
 
-// @ts-ignore
-const CustomFaIcon = ({ name }) => {
-    // @ts-ignore
-    const FaIcon = Icons[name as keyof Icons]
+const LinkIcon = ({ name }: { name: string | null }) => {
+    if (name === null) return null
+    const FaIcon = LINK_ICONS[name]
     if (!FaIcon) return null
     return <FaIcon className="h-4 w-4" />
 }
@@ -32,7 +31,7 @@ function LinkItem({ link, index }: LinkItemProps) {
             className="group flex w-full items-center gap-4 rounded-2xl border border-border/60 bg-card px-5 py-4 transition-colors hover:border-primary/50 hover:bg-card"
         >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-background text-muted-foreground transition-colors group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:text-primary">
-                <CustomFaIcon name={link.iconName} />
+                <LinkIcon name={link.iconName} />
             </div>
             <div className="flex-1 text-left">
                 <p className="font-semibold text-foreground">{link.displayname}</p>

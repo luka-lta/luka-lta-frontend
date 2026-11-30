@@ -4,12 +4,15 @@ import {Separator} from "@/components/ui/separator"
 import Header from "@/components/Landing/Header.tsx";
 import Footer from "@/components/Landing/Footer.tsx";
 import SEO from "@/components/SEO";
+import { useTranslation } from "react-i18next";
 
 
 function Privacy() {
+    const { t } = useTranslation();
+
     return (
         <div className="min-h-screen bg-background">
-            <SEO title="Privacy Policy" canonicalPath="/privacy" />
+            <SEO title={t('seo.privacy_title')} description={t('seo.privacy_description')} canonicalPath="/privacy" />
             <Header/>
             <div className="container mx-auto px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

@@ -11,7 +11,7 @@ function Impressum() {
 
     return (
         <div className="min-h-screen bg-background">
-            <SEO title="Impressum" canonicalPath="/impressum" />
+            <SEO title={t('seo.impressum_title')} description={t('seo.impressum_description')} canonicalPath="/impressum" />
             <Header />
             <div className="container mx-auto px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

@@ -173,5 +173,16 @@
     "learn_more": "Mehr erfahren",
     "accept": "Akzeptieren",
     "decline": "Ablehnen"
+  },
+  "seo": {
+    "links_title": "Links",
+    "links_description": "Alle Links von Luka Dev Studio: GitHub, LinkedIn, Projekte und Kontakt auf einen Blick.",
+    "privacy_title": "Datenschutzerklärung",
+    "privacy_description": "Datenschutzerklärung von Luka Dev Studio: welche Daten erhoben werden, wofür sie genutzt werden und welche Rechte Sie haben.",
+    "impressum_title": "Impressum",
+    "impressum_description": "Impressum von Luka Dev Studio mit Anbieterkennzeichnung, Kontaktdaten und rechtlichen Hinweisen.",
+    "not_found_title": "Seite nicht gefunden",
+    "not_found_text": "Die gesuchte Seite existiert leider nicht.",
+    "not_found_back": "Zur Startseite"
   }
 }

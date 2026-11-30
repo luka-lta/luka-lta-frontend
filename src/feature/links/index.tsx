@@ -5,19 +5,19 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Skeleton } from "@/components/ui/skeleton"
 import LinkItem from "@/feature/links/components/LinkItem"
 import Footer from "@/components/Landing/Footer"
-import { useSetPageTitle } from "@/hooks/use-set-page-title"
+import SEO from "@/components/SEO"
+import { useTranslation } from "react-i18next"
 
 function Links() {
     const [linkList] = useLinktreeList()
-    useSetPageTitle("Links — Luka Dev Studio")
+    const { t } = useTranslation()
 
     const sortedLinks = linkList.data?.links
         .filter((l) => l.isActive)
         .sort((a, b) => {
             if (a.displayOrder === b.displayOrder) {
                 if (a.displayOrder === 0) {
-                    // @ts-ignore
-                    return new Date(a.createdOn) - new Date(b.createdOn)
+                    return new Date(a.createdOn).getTime() - new Date(b.createdOn).getTime()
                 }
                 return 0
             }
@@ -26,6 +26,7 @@ function Links() {
 
     return (
         <>
+            <SEO title={t("seo.links_title")} description={t("seo.links_description")} canonicalPath="/links" />
             <Header />
             <main className="relative min-h-screen bg-background">
                 {/* Background */}

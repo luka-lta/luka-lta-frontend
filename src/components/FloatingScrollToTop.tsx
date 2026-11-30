@@ -2,10 +2,6 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowUp } from "lucide-react"
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { ArrowUp } from "lucide-react"
-
 export default function FloatingScrollToTop() {
     const [visible, setVisible] = useState(false)
 

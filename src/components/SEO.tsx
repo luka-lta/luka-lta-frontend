@@ -22,10 +22,7 @@ export default function SEO({ title, description, canonicalPath = '/', noIndex =
       <title>{fullTitle}</title>
       {description && <meta name="description" content={description} />}
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
-      <link rel="canonical" href={canonical} />
-      <link rel="alternate" hrefLang="de" href={canonical} />
-      <link rel="alternate" hrefLang="en" href={canonical} />
-      <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}/`} />
+      {!noIndex && <link rel="canonical" href={canonical} />}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:url" content={canonical} />
       {description && <meta property="og:description" content={description} />}
