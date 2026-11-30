@@ -26,5 +26,8 @@ jobs:
       - name: Lint
         run: bun run lint
 
+      - name: Test
+        run: bun test
+
       - name: Type-check and build
         run: bun run build

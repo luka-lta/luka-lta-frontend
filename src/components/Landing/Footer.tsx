@@ -219,7 +219,7 @@ export default function Footer() {
                     >
                         <span>{t('footer.copyright')}</span>
                         <Badge variant="outline" className="text-xs">
-                            v1.0.0
+                            v{__APP_VERSION__}
                         </Badge>
                     </motion.div>
 
