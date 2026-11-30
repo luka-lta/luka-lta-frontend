@@ -51,7 +51,7 @@ export default function Timeline() {
                 <div className="relative">
                     {/* Vertical line */}
                     <motion.div
-                        className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-primary via-primary/40 to-transparent md:left-1/2 md:-translate-x-px"
+                        className="absolute left-4 top-0 h-full w-px bg-linear-to-b from-primary via-primary/40 to-transparent md:left-1/2 md:-translate-x-px"
                         initial={{ scaleY: 0 }}
                         animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
                         transition={{ duration: 1.5, ease: "easeOut" }}
@@ -86,7 +86,7 @@ export default function Timeline() {
                                     {/* Card */}
                                     <div className={`ml-16 w-full md:ml-0 md:w-5/12 ${isEven ? "md:pr-12" : "md:pl-12"}`}>
                                         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
-                                            <Card className="border-border/60 bg-card p-5 shadow-sm transition-colors hover:border-primary/40 md:p-6">
+                                            <Card className="border-border/60 bg-card p-5 shadow-xs transition-colors hover:border-primary/40 md:p-6">
                                                 <Badge className="mb-3" variant="outline">
                                                     {event.year}
                                                 </Badge>

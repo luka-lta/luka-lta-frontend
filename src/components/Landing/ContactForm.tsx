@@ -72,7 +72,7 @@ export default function ContactForm() {
         <section id='contact' className="relative overflow-hidden bg-background px-6 py-24 sm:px-8 md:py-28">
             <div className="pointer-events-none absolute inset-0 -z-10">
                 <div className="absolute left-1/2 top-6 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-foreground/[0.035] blur-[140px]" />
-                <div className="absolute bottom-0 right-0 h-[360px] w-[360px] rounded-full bg-primary/[0.03] blur-[130px]" />
+                <div className="absolute bottom-0 right-0 h-[360px] w-[360px] rounded-full bg-primary/3 blur-[130px]" />
             </div>
 
             <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 text-center">
@@ -92,8 +92,8 @@ export default function ContactForm() {
                     </p>
                 </motion.div>
 
-                <Card className="group relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border/40 bg-background/60 p-0 backdrop-blur transition-all hover:border-border/60 hover:shadow-lg">
-                    <div className="absolute inset-0 bg-gradient-to-br from-foreground/[0.04] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <Card className="group relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border/40 bg-background/60 p-0 backdrop-blur-sm transition-all hover:border-border/60 hover:shadow-lg">
+                    <div className="absolute inset-0 bg-linear-to-br from-foreground/4 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                     <motion.form
                         onSubmit={handleSubmit(onSubmit)}
@@ -110,7 +110,7 @@ export default function ContactForm() {
                         >
                             <motion.div
                                 variants={iconVariants}
-                                className="inline-flex items-center gap-2 rounded-full border border-border/40 bg-background/50 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-foreground/70 backdrop-blur"
+                                className="inline-flex items-center gap-2 rounded-full border border-border/40 bg-background/50 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-foreground/70 backdrop-blur-sm"
                                 aria-hidden="true"
                             >
                                 <span className="h-2 w-2 rounded-full bg-primary/80" />
@@ -163,7 +163,7 @@ export default function ContactForm() {
                                 <div className="space-y-2">
                                     <Label
                                         htmlFor="name"
-                                        className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/60"
+                                        className="block text-xs leading-6 font-semibold uppercase tracking-[0.2em] text-foreground/60"
                                     >
                                         {t('contact.label_name')}
                                     </Label>
@@ -183,7 +183,7 @@ export default function ContactForm() {
                                 <div className="space-y-2">
                                     <Label
                                         htmlFor="email"
-                                        className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/60"
+                                        className="block text-xs leading-6 font-semibold uppercase tracking-[0.2em] text-foreground/60"
                                     >
                                         {t('contact.label_email')}
                                     </Label>
@@ -211,7 +211,7 @@ export default function ContactForm() {
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="phone"
-                                    className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/60"
+                                    className="block text-xs leading-6 font-semibold uppercase tracking-[0.2em] text-foreground/60"
                                 >
                                     {t('contact.label_phone')}
                                 </Label>
@@ -234,7 +234,7 @@ export default function ContactForm() {
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="message"
-                                    className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/60"
+                                    className="block text-xs leading-6 font-semibold uppercase tracking-[0.2em] text-foreground/60"
                                 >
                                     {t('contact.label_message')}
                                 </Label>

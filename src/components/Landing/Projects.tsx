@@ -46,7 +46,7 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
             onKeyDown={(e) => e.key === "Enter" && navigate(`/project/${project.slug}`)}
         >
             {/* Screenshot */}
-            <div className={`overflow-hidden bg-secondary ${featured ? 'aspect-[16/10] md:aspect-auto' : 'aspect-[16/10]'}`}>
+            <div className={`overflow-hidden bg-secondary ${featured ? 'aspect-16/10 md:aspect-auto' : 'aspect-16/10'}`}>
                 {imageUrl && (
                     <motion.img
                         src={imageUrl}
@@ -113,7 +113,7 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`${project.name} GitHub`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground backdrop-blur-sm transition-colors hover:text-primary"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground backdrop-blur-xs transition-colors hover:text-primary"
                     >
                         <Github className="h-3.5 w-3.5" />
                     </a>
@@ -129,7 +129,7 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
 function FeaturedCardSkeleton() {
     return (
         <div className="mb-4 animate-pulse overflow-hidden rounded-2xl border border-border/60 bg-background md:grid md:grid-cols-2">
-            <div className="aspect-[16/10] bg-secondary md:aspect-auto" />
+            <div className="aspect-16/10 bg-secondary md:aspect-auto" />
             <div className="p-6 md:flex md:flex-col md:justify-between md:p-10">
                 <div className="mb-4 h-4 w-8 rounded bg-secondary" />
                 <div>
@@ -148,7 +148,7 @@ function FeaturedCardSkeleton() {
 function CardSkeleton() {
     return (
         <div className="animate-pulse overflow-hidden rounded-2xl border border-border/60 bg-background">
-            <div className="aspect-[16/10] bg-secondary" />
+            <div className="aspect-16/10 bg-secondary" />
             <div className="p-6">
                 <div className="mb-4 h-4 w-8 rounded bg-secondary" />
                 <div className="mb-3 h-5 w-2/3 rounded bg-secondary" />

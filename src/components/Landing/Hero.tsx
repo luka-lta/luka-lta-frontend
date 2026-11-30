@@ -27,8 +27,8 @@ export default function Hero() {
         <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-background pb-10 pt-28 lg:pt-36">
 
             {/* Subtle top-right corner accent — single, intentional */}
-            <div className="pointer-events-none absolute right-0 top-0 h-px w-64 bg-gradient-to-l from-primary/40 to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 h-64 w-px bg-gradient-to-b from-primary/40 to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 h-px w-64 bg-linear-to-l from-primary/40 to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 h-64 w-px bg-linear-to-b from-primary/40 to-transparent" />
 
             {/* Film grain */}
             <div
@@ -45,7 +45,7 @@ export default function Hero() {
                 {/* Availability badge */}
                 <motion.div
                     {...fadeUp(0)}
-                    className="mb-10 inline-flex items-center gap-2.5 rounded-full border border-border/60 bg-card/80 px-5 py-2 text-sm font-medium text-muted-foreground backdrop-blur-sm"
+                    className="mb-10 inline-flex items-center gap-2.5 rounded-full border border-border/60 bg-card/80 px-5 py-2 text-sm font-medium text-muted-foreground backdrop-blur-xs"
                 >
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[hsl(var(--teal))]" />
                     {t('hero.available')}
@@ -79,7 +79,7 @@ export default function Hero() {
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 1.1, delay: 0.48, ease }}
                     style={{ transformOrigin: "left" }}
-                    className="my-8 h-px w-full bg-gradient-to-r from-primary via-primary/40 to-transparent lg:my-10"
+                    className="my-8 h-px w-full bg-linear-to-r from-primary via-primary/40 to-transparent lg:my-10"
                 />
 
                 {/* Role + CTAs row */}

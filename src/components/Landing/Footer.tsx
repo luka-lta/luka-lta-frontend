@@ -45,7 +45,7 @@ export default function Footer() {
                     }
                 />
                 <motion.div
-                    className="absolute -bottom-36 right-0 h-96 w-96 rounded-full bg-[hsl(var(--primary)_/_0.18)] blur-[200px]"
+                    className="absolute -bottom-36 right-0 h-96 w-96 rounded-full bg-[hsl(var(--primary)/0.18)] blur-[200px]"
                     animate={
                         shouldReduceMotion
                             ? undefined
@@ -94,7 +94,7 @@ export default function Footer() {
                                 <Input
                                     type="email"
                                     placeholder={t('footer.newsletter_placeholder')}
-                                    className="h-10 rounded-xl border-border/60 bg-background/60 backdrop-blur placeholder:text-muted-foreground"
+                                    className="h-10 rounded-xl border-border/60 bg-background/60 backdrop-blur-sm placeholder:text-muted-foreground"
                                 />
                                 <Button
                                     size="sm"
