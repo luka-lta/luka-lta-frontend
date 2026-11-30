@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
-import { ArrowLeft, CircleDot, ExternalLink, GitFork, Github, Globe, Star } from "lucide-react"
+import { ArrowLeft, CircleDot, ExternalLink, GitFork, Globe, Star } from "lucide-react"
+import { LuGithub } from "react-icons/lu"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import Header from "@/components/Landing/Header"
@@ -147,7 +148,7 @@ function Project() {
                             {project.repositoryUrl && (
                                 <Button variant="outline" className="gap-2 rounded-full" asChild>
                                     <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
-                                        <Github className="h-4 w-4" />
+                                        <LuGithub className="h-4 w-4" />
                                         {t('project_page.repository')}
                                     </a>
                                 </Button>
@@ -243,7 +244,7 @@ function Project() {
                                             rel="noopener noreferrer"
                                             className="group flex items-center gap-3 rounded-xl border border-border/60 bg-background px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                                         >
-                                            <Github className="h-4 w-4 shrink-0" />
+                                            <LuGithub className="h-4 w-4 shrink-0" />
                                             <span className="truncate">{project.repositoryOwner}/{project.repositoryName}</span>
                                             <ExternalLink className="ml-auto h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                                         </a>

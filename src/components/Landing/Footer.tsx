@@ -3,12 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { motion, useReducedMotion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { LuGithub, LuLinkedin } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 
 const socialLinks = [
-    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/luka-liebenthal-aa047931b/" },
-    { icon: Github, label: "GitHub", href: "https://github.com/luka-lta" },
+    { icon: LuLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/luka-liebenthal-aa047931b/" },
+    { icon: LuGithub, label: "GitHub", href: "https://github.com/luka-lta" },
 ];
 
 export default function Footer() {

@@ -1,13 +1,14 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowRight, Mail } from "lucide-react"
+import { LuGithub, LuLinkedin } from "react-icons/lu"
 import { Button } from "@/components/ui/button"
 import { useTranslation } from "react-i18next"
 
 const socials = [
-    { icon: Github, href: "https://github.com/luka-lta", label: "GitHub", platform: "github" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/luka-liebenthal-aa047931b/", label: "LinkedIn", platform: "linkedin" },
+    { icon: LuGithub, href: "https://github.com/luka-lta", label: "GitHub", platform: "github" },
+    { icon: LuLinkedin, href: "https://www.linkedin.com/in/luka-liebenthal-aa047931b/", label: "LinkedIn", platform: "linkedin" },
     { icon: Mail, href: "mailto:info@luka-lta.dev", label: "Email", platform: "email" },
 ]
 

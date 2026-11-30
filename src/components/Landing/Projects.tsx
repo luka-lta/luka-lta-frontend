@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowUpRight, Github, ChevronDown } from "lucide-react"
+import { ArrowUpRight, ChevronDown } from "lucide-react"
+import { LuGithub } from "react-icons/lu"
 import { Badge } from "@/components/ui/badge"
 import { useNavigate } from "react-router"
 import { useProjects } from "@/api/projects/hooks/useProjects"
@@ -115,7 +116,7 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
                         aria-label={`${project.name} GitHub`}
                         className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground backdrop-blur-xs transition-colors hover:text-primary"
                     >
-                        <Github className="h-3.5 w-3.5" />
+                        <LuGithub className="h-3.5 w-3.5" />
                     </a>
                 )}
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
