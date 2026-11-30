@@ -1,7 +1,6 @@
 import {ThemeProvider} from "@/assets/providers/ThemeProvider.tsx";
-import {RouterProvider} from "react-router-dom";
+import {RouterProvider} from "react-router/dom";
 import {appRouter} from "@/AppRouter.tsx";
-import ErrorPage from "@/pages/ErrorPage.tsx";
 import FloatingScrollToTop from "@/components/FloatingScrollToTop.tsx";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {Suspense} from "react";
@@ -29,9 +28,9 @@ function AppInner() {
     return (
         <ThemeProvider defaultTheme='dark' storageKey='ui-theme'>
             <QueryClientProvider client={queryClient}>
-                <Suspense fallback={<ErrorPage/>}>
+                <Suspense fallback={null}>
                     <FloatingScrollToTop/>
-                    <RouterProvider router={appRouter} fallbackElement={<ErrorPage/>}/>
+                    <RouterProvider router={appRouter}/>
                 </Suspense>
             </QueryClientProvider>
         </ThemeProvider>

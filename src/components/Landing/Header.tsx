@@ -3,7 +3,7 @@
 import { useState, useEffect, Fragment } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTheme } from "@/assets/providers/ThemeProvider"
-import { Link, useLocation, useNavigate } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router"
 import { MoonIcon, SunIcon, Menu, X } from "lucide-react"
 import { LdsIcon } from "@/components/SiteLogo"
 import { useTranslation } from "react-i18next"
