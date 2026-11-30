@@ -26,21 +26,18 @@ lint, test und build bei jedem PR aus. Paketmanager ist ausschließlich `bun` (`
 ## Versionierung & Release
 
 Die Version steht in `package.json`, wird beim Build als `__APP_VERSION__` eingesetzt und im Footer
-angezeigt. **Bei jedem Merge auf master** erzeugt `.github/workflows/release.yml` automatisch eine
-neue Version: `package.json` hochzählen, Commit `chore(release): x.y.z`, Tag, GitHub Release mit
-den Commits seit dem letzten Tag (ein Bash-Schritt im Workflow, `bun pm version`).
+angezeigt. **Jeder PR erhöht die Version von Hand** in `package.json` — die CI lehnt PRs ab, deren
+Version nicht höher ist als auf master. Nach dem Merge legt `.github/workflows/release.yml` zur
+neuen Version den Tag und ein GitHub Release mit den Commits seit dem letzten Tag an.
 
-Jede Änderung erhöht also die Version — wie stark, bestimmt der **Commit-Typ** (Conventional Commits):
+| Änderung | Version |
+|---|---|
+| kleiner Fix, Abhängigkeiten, Doku, Refactoring | Patch, letzte Stelle (`1.5.1` → `1.5.2`) |
+| größere Änderung, neues Feature | Minor, mittlere Stelle (`1.5.1` → `1.6.0`) |
+| Breaking Change, Neuauflage | Major, erste Stelle (`1.5.1` → `2.0.0`) |
 
-| Änderung | Commit | Version |
-|---|---|---|
-| kleiner Fix, Abhängigkeiten, Doku, Refactoring | `fix:`, `chore:`, `docs:`, `perf:`, `refactor:` … | Patch (letzte Stelle, `1.5.1` → `1.5.2`) |
-| größere Änderung, neues Feature | `feat:` | Minor (mittlere Stelle, `1.5.1` → `1.6.0`) |
-| Breaking Change, Neuauflage | `feat!:` / `fix!:` oder `BREAKING CHANGE:` im Body | Major (`1.5.1` → `2.0.0`) |
-
-- Der höchste Typ seit dem letzten Release gewinnt.
-- `package.json`-Version **nicht** von Hand ändern und keine Tags selbst setzen — das macht der Workflow.
-- Commit-Typ bewusst wählen: Er ist die einzige Stellschraube für die Versionsnummer.
+- Mehrere Änderungen in einem PR: die größte entscheidet, nur einmal erhöhen.
+- Tags nie von Hand setzen — das macht der Workflow aus der `package.json`-Version.
 
 ## Architektur-Eigenheiten
 
