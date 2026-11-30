@@ -1,9 +1,9 @@
 name: Release
 
-# Nach jedem Merge auf master: Version aus den Conventional Commits seit dem letzten Tag
-# ermitteln, package.json hochzählen, taggen und ein GitHub Release mit den Commits anlegen.
-# Pushes mit GITHUB_TOKEN lösen keine weiteren Workflows aus, der Release-Commit läuft also
-# nicht erneut hier durch; Vercel deployt ihn trotzdem und zeigt so die neue Version.
+# Nach jedem Merge auf master: Version aus den Commit-Typen seit dem letzten Tag erhöhen
+# (fix/chore -> patch, feat -> minor, ! oder BREAKING CHANGE -> major), taggen und ein
+# GitHub Release mit den Commits anlegen. Pushes mit GITHUB_TOKEN starten keine weiteren
+# Workflows; Vercel deployt den Release-Commit trotzdem und zeigt so die neue Version.
 
 on:
   push:
@@ -30,21 +30,32 @@ jobs:
         with:
           bun-version: 1.3.11
 
-      - name: Determine version
-        id: prepare
-        run: bun scripts/release/prepare.ts "${{ github.server_url }}/${{ github.repository }}" "$RUNNER_TEMP/release-notes.md"
-
-      - name: Commit, tag and publish
-        if: steps.prepare.outputs.version != ''
+      - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.prepare.outputs.version }}
-          NOTES_FILE: ${{ steps.prepare.outputs.notes_file }}
         run: |
+          last_tag=$(git describe --tags --abbrev=0 --match '[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || true)
+          range="${last_tag:+$last_tag..}HEAD"
+          subjects=$(git log --no-merges --format='%s' "$range" | grep -v '^chore(release):' || true)
+          if [ -z "$subjects" ]; then
+            echo "Keine neuen Commits seit $last_tag"
+            exit 0
+          fi
+
+          bump=patch
+          if grep -qE '^feat(\(.+\))?:' <<< "$subjects"; then bump=minor; fi
+          if grep -qE '^[a-z]+(\(.+\))?!:' <<< "$subjects" \
+            || git log --no-merges --format='%b' "$range" | grep -q '^BREAKING CHANGE:'; then
+            bump=major
+          fi
+
+          version=$(bun pm version "$bump" --no-git-tag-version | sed 's/^v//')
+          git log --no-merges --format="- %s ([%h](${{ github.server_url }}/${{ github.repository }}/commit/%H))" "$range" \
+            | grep -v '^- chore(release):' > "$RUNNER_TEMP/notes.md"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json
-          git commit -m "chore(release): $VERSION"
-          git tag "$VERSION"
-          git push origin HEAD:master "$VERSION"
-          gh release create "$VERSION" --title "$VERSION" --notes-file "$NOTES_FILE"
+          git commit -am "chore(release): $version"
+          git tag "$version"
+          git push origin HEAD:master "$version"
+          gh release create "$version" --title "$version" --notes-file "$RUNNER_TEMP/notes.md"

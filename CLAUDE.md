@@ -15,11 +15,11 @@ bun run dev       # Vite-Dev-Server (Port 5173)
 bun run build     # tsc -b (Type-Check) + vite build → dist/
 bun run lint      # ESLint
 bun run preview   # Produktions-Build lokal servieren
-bun test          # Unit-Tests (eingebauter Bun-Runner): api/_contact, scripts/release
+bun test          # Unit-Tests (eingebauter Bun-Runner): api/_contact
 ```
 
-Tests gibt es nur für reine Logik (Kontakt-Function, Release-Skript). UI wird über `bun run build`
-(Type-Check inkl. `api/` und `scripts/`) + `bun run lint` + Blick in den Browser verifiziert.
+Tests gibt es nur für reine Logik (Kontakt-Function). UI wird über `bun run build`
+(Type-Check inkl. `api/`) + `bun run lint` + Blick in den Browser verifiziert.
 Nicht behaupten, etwas sei getestet, was nur gebaut wurde. CI (`.github/workflows/ci.yml`) führt
 lint, test und build bei jedem PR aus. Paketmanager ist ausschließlich `bun` (`bun.lock`).
 
@@ -28,7 +28,7 @@ lint, test und build bei jedem PR aus. Paketmanager ist ausschließlich `bun` (`
 Die Version steht in `package.json`, wird beim Build als `__APP_VERSION__` eingesetzt und im Footer
 angezeigt. **Bei jedem Merge auf master** erzeugt `.github/workflows/release.yml` automatisch eine
 neue Version: `package.json` hochzählen, Commit `chore(release): x.y.z`, Tag, GitHub Release mit
-den Commits seit dem letzten Tag (Logik in `scripts/release/`).
+den Commits seit dem letzten Tag (ein Bash-Schritt im Workflow, `bun pm version`).
 
 Jede Änderung erhöht also die Version — wie stark, bestimmt der **Commit-Typ** (Conventional Commits):
 
