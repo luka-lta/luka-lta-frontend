@@ -1,12 +1,8 @@
 import {createBrowserRouter} from "react-router-dom";
 import LandingPage from "@/pages/LandingPage.tsx";
 import ErrorPage from "@/pages/ErrorPage.tsx";
-import LinksPage from "@/pages/LinksPage.tsx";
-import RedirectPage from "@/pages/RedirectPage.tsx";
-import PrivacyPage from "@/pages/PrivacyPage.tsx";
-import ImpressumPage from "@/pages/ImpressumPage.tsx";
-import Project from "@/feature/project";
 
+// Unterseiten werden erst beim Aufruf geladen, damit die Startseite nur ihren eigenen Code lädt.
 export const appRouter = createBrowserRouter([
     {
         id: 'root',
@@ -16,23 +12,23 @@ export const appRouter = createBrowserRouter([
     },
     {
         path: '/links',
-        element: <LinksPage/>,
+        lazy: async () => ({Component: (await import("@/pages/LinksPage")).default}),
     },
     {
         path: '/redirect/:clickTag',
-        element: <RedirectPage />,
+        lazy: async () => ({Component: (await import("@/pages/RedirectPage")).default}),
     },
     {
         path: '/privacy',
-        element: <PrivacyPage />,
+        lazy: async () => ({Component: (await import("@/pages/PrivacyPage")).default}),
     },
     {
         path: '/impressum',
-        element: <ImpressumPage />,
+        lazy: async () => ({Component: (await import("@/pages/ImpressumPage")).default}),
     },
     {
         path: '/project/:projectId',
-        element: <Project />
+        lazy: async () => ({Component: (await import("@/feature/project")).default}),
     },
     {
         path: '*',
