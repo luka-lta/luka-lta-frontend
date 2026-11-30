@@ -33,5 +33,9 @@ export const appRouter = createBrowserRouter([
     {
         path: '/project/:projectId',
         element: <Project />
+    },
+    {
+        path: '*',
+        element: <ErrorPage />
     }
 ])

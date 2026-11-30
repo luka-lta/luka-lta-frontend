@@ -41,7 +41,7 @@ function Project() {
     if (!project) {
         return (
             <>
-                <SEO title={t('project_page.not_found')} canonicalPath={`/project/${projectId}`} />
+                <SEO title={t('project_page.not_found')} canonicalPath={`/project/${projectId}`} noIndex />
                 <Header />
                 <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-background">
                     <p className="text-xl font-bold text-foreground">{t('project_page.not_found')}</p>
@@ -58,7 +58,7 @@ function Project() {
         <>
             <SEO
                 title={project.name}
-                description={project.description ?? undefined}
+                description={project.description ?? project.shortDescription ?? undefined}
                 canonicalPath={`/project/${project.slug}`}
             />
             <ScrollToTop />

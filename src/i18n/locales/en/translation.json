@@ -173,5 +173,16 @@
     "learn_more": "Learn more",
     "accept": "Accept",
     "decline": "Decline"
+  },
+  "seo": {
+    "links_title": "Links",
+    "links_description": "All links from Luka Dev Studio: GitHub, LinkedIn, projects and contact in one place.",
+    "privacy_title": "Privacy Policy",
+    "privacy_description": "Privacy policy of Luka Dev Studio: which data is collected, how it is used and which rights you have.",
+    "impressum_title": "Legal Notice",
+    "impressum_description": "Legal notice of Luka Dev Studio with provider identification, contact details and legal information.",
+    "not_found_title": "Page not found",
+    "not_found_text": "Oops, the page you were looking for does not exist.",
+    "not_found_back": "Go to landing page"
   }
 }
