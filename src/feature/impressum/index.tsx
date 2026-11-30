@@ -19,7 +19,7 @@ function Impressum() {
                     <div className="lg:col-span-1">
                         <Card className="sticky top-8">
                             <CardHeader>
-                                <CardTitle className="text-lg">{t('impressum.toc_title')}</CardTitle>
+                                <CardTitle className="text-lg leading-7">{t('impressum.toc_title')}</CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-2">
                                 <nav className="space-y-1">

@@ -20,7 +20,7 @@ function Privacy() {
                     <div className="lg:col-span-1">
                         <Card className="sticky top-8">
                             <CardHeader>
-                                <CardTitle className="text-lg">Contents</CardTitle>
+                                <CardTitle className="text-lg leading-7">Contents</CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-2">
                                 <nav className="space-y-1">

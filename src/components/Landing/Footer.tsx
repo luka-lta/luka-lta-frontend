@@ -3,12 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { motion, useReducedMotion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { LuGithub, LuLinkedin } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 
 const socialLinks = [
-    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/luka-liebenthal-aa047931b/" },
-    { icon: Github, label: "GitHub", href: "https://github.com/luka-lta" },
+    { icon: LuLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/luka-liebenthal-aa047931b/" },
+    { icon: LuGithub, label: "GitHub", href: "https://github.com/luka-lta" },
 ];
 
 export default function Footer() {
@@ -45,7 +46,7 @@ export default function Footer() {
                     }
                 />
                 <motion.div
-                    className="absolute -bottom-36 right-0 h-96 w-96 rounded-full bg-[hsl(var(--primary)_/_0.18)] blur-[200px]"
+                    className="absolute -bottom-36 right-0 h-96 w-96 rounded-full bg-[hsl(var(--primary)/0.18)] blur-[200px]"
                     animate={
                         shouldReduceMotion
                             ? undefined
@@ -94,7 +95,7 @@ export default function Footer() {
                                 <Input
                                     type="email"
                                     placeholder={t('footer.newsletter_placeholder')}
-                                    className="h-10 rounded-xl border-border/60 bg-background/60 backdrop-blur placeholder:text-muted-foreground"
+                                    className="h-10 rounded-xl border-border/60 bg-background/60 backdrop-blur-sm placeholder:text-muted-foreground"
                                 />
                                 <Button
                                     size="sm"
@@ -218,7 +219,7 @@ export default function Footer() {
                     >
                         <span>{t('footer.copyright')}</span>
                         <Badge variant="outline" className="text-xs">
-                            v1.0.0
+                            v{__APP_VERSION__}
                         </Badge>
                     </motion.div>
 

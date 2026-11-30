@@ -12,7 +12,6 @@ function RedirectLink() {
     const [{ data: targetUrl, isLoading, isError }] = useTrackClick(clickTag);
 
     const [timeLeft, setTimeLeft] = useState(initialDelay);
-    const [progress, setProgress] = useState(100);
 
     useEffect(() => {
         if (!targetUrl?.redirectUrl) return;
@@ -31,9 +30,7 @@ function RedirectLink() {
         return () => clearInterval(timer);
     }, [targetUrl]);
 
-    useEffect(() => {
-        setProgress((timeLeft / initialDelay) * 100);
-    }, [timeLeft]);
+    const progress = (timeLeft / initialDelay) * 100;
 
     if (isLoading) {
         return <div className="flex items-center justify-center min-h-screen">Loading...</div>;
@@ -44,11 +41,11 @@ function RedirectLink() {
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-background to-muted/50 p-4">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-linear-to-b from-background to-muted/50 p-4">
             <SEO title="Redirecting" noIndex={true} />
             <Card className="w-full max-w-md shadow-lg border-muted">
                 <CardHeader className="pb-4">
-                    <CardTitle className="text-2xl font-bold text-center">Redirecting...</CardTitle>
+                    <CardTitle className="text-2xl leading-8 font-bold text-center">Redirecting...</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-8 pb-6">
                     <div className="flex flex-col items-center justify-center">

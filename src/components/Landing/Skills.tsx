@@ -72,7 +72,7 @@ export default function Skills() {
                         className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-8 transition-colors hover:border-primary/40 md:col-span-2"
                     >
                         {/* Amber glow on hover */}
-                        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary/[0.06] blur-[80px] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary/6 blur-[80px] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                         <div className="relative z-10">
                             <div className="mb-6 flex items-start justify-between">

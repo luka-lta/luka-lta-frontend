@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 export default function Marquee() {
     return (
         <div className="relative w-full overflow-hidden border-y border-border/40 bg-background py-14">
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-transparent to-background z-10" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-background via-transparent to-background z-10" />
             <motion.div
                 className="flex whitespace-nowrap"
                 animate={{ x: ["0%", "-50%"] }}

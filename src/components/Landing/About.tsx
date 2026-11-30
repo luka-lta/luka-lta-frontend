@@ -54,7 +54,7 @@ export default function About() {
                         transition={{ duration: 0.7 }}
                     >
                         <p className="mb-5 font-mono text-xs text-muted-foreground/50">— 01</p>
-                        <h2 className="mb-6 text-4xl font-black leading-tight tracking-tight md:text-5xl">
+                        <h2 className="mb-6 text-4xl font-black leading-tight tracking-tight md:text-5xl md:leading-none">
                             {t('about.headline_1')}<br />
                             <span className="gradient-text">{t('about.headline_2')}</span>
                         </h2>

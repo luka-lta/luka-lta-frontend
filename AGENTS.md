@@ -15,29 +15,49 @@ bun run dev       # Vite-Dev-Server (Port 5173)
 bun run build     # tsc -b (Type-Check) + vite build → dist/
 bun run lint      # ESLint
 bun run preview   # Produktions-Build lokal servieren
+bun test          # Unit-Tests (eingebauter Bun-Runner): api/_contact
 ```
 
-Kein Test-Runner eingerichtet — Verifikation läuft über `bun run build` (Type-Check) + `bun run lint`
-+ Blick in den Browser. Nicht behaupten, etwas sei getestet.
+Tests gibt es nur für reine Logik (Kontakt-Function). UI wird über `bun run build`
+(Type-Check inkl. `api/`) + `bun run lint` + Blick in den Browser verifiziert.
+Nicht behaupten, etwas sei getestet, was nur gebaut wurde. CI (`.github/workflows/ci.yml`) führt
+lint, test und build bei jedem PR aus. Paketmanager ist ausschließlich `bun` (`bun.lock`).
 
-**Lockfile-Falle**: `bun.lock` und `package-lock.json` liegen beide im Repo. `bun` ist gesetzt;
-`package-lock.json` ist Altlast und wird nicht gepflegt.
+## Versionierung & Release
+
+Die Version steht in `package.json`, wird beim Build als `__APP_VERSION__` eingesetzt und im Footer
+angezeigt. **Jeder PR erhöht die Version von Hand** in `package.json` — die CI lehnt PRs ab, deren
+Version nicht höher ist als auf master. Nach dem Merge legt `.github/workflows/release.yml` zur
+neuen Version den Tag und ein GitHub Release mit den Commits seit dem letzten Tag an.
+
+| Änderung | Version |
+|---|---|
+| kleiner Fix, Abhängigkeiten, Doku, Refactoring | Patch, letzte Stelle (`1.5.1` → `1.5.2`) |
+| größere Änderung, neues Feature | Minor, mittlere Stelle (`1.5.1` → `1.6.0`) |
+| Breaking Change, Neuauflage | Major, erste Stelle (`1.5.1` → `2.0.0`) |
+
+- Mehrere Änderungen in einem PR: die größte entscheidet, nur einmal erhöhen.
+- Tags nie von Hand setzen — das macht der Workflow aus der `package.json`-Version.
 
 ## Architektur-Eigenheiten
 
 - `src/components/Landing/` — Sektionen der Startseite; `src/feature/<name>/` — in sich geschlossene
   Unterseiten; `src/components/ui/` — shadcn/Radix-Primitives (generiert, nicht händisch umbauen).
-- `src/lib/projects-data.ts` — Portfolio-Projekte sind hier **hardcodiert**. Die API hat inzwischen
-  `GET /api/v1/projects`; solange die Umstellung nicht passiert ist, ist diese Datei die Quelle.
+- Portfolio-Projekte kommen aus der API (`GET /api/v1/projects`, Hooks unter `src/api/projects/`).
 - `src/lib/fetchWrapper.ts` — HTTP-Client, setzt `X-Api-Key`. **Bug-Falle**: prüft
   `response.status > 400`, ein echter 400 rutscht als Erfolg durch und scheitert erst am Zod-Parse.
 - `api/contact.ts` — Vercel Serverless Function (Node), **nicht** Teil des Vite-Builds. Versendet
   per nodemailer über SMTP. Läuft nicht im `vite dev`-Server, nur auf Vercel bzw. `vercel dev`.
+  Parsing und HTML-Escaping liegen in `api/_contact/` (Unterstrich = keine eigene Route; relative
+  Imports dort mit `.js`-Endung).
 - `vercel.json` rewritet alles außer `/api/*` auf `/` (SPA-Fallback). Neue serverlose Route →
   Rewrite prüfen.
-- Analytics zweigleisig: Vercel Analytics/Speed Insights + `@trackspire/sdk` (Init in `src/App.tsx`),
-  dazu Google-Tag über `vite-plugin-radar`, gated durch das Cookie-Consent in
-  `src/components/blocks/cookie-consent`. Neues Tracking **immer** hinter Consent.
+- Analytics: `@trackspire/sdk` (Init in `src/App.tsx`, speichert eine Visitor-ID in `localStorage`)
+  und Google-Tag über `vite-plugin-radar` (fest in `index.html`). **Offene Baustelle**: Das
+  Cookie-Consent in `src/components/blocks/cookie-consent` wird derzeit nicht gerendert, beides lädt
+  also ohne Einwilligung. Neues Tracking **immer** hinter Consent.
+- Unterseiten werden in `src/AppRouter.tsx` per Route-`lazy` geladen; nur die Startseite liegt im
+  Main-Chunk.
 
 ## Konventionen
 
@@ -45,8 +65,11 @@ Kein Test-Runner eingerichtet — Verifikation läuft über `bun run build` (Typ
   `unknown` annehmen und mit Zod parsen (`src/lib/ApiSchema.ts`).
 - Imports über `@/` (Alias auf `src/`), nicht relativ hochnavigieren.
 - 2 Spaces, Semikolons, Imports ohne Datei-Endung bei neuen Dateien.
-- Farben über CSS-Variablen in `src/index.css`, nicht in `tailwind.config.js` hart eintragen.
-  Dark/Light über `ThemeProvider` in `src/assets/providers/`, Tailwind-Strategie `class`.
+- Tailwind 4: Konfiguration steht in `src/index.css` (`@theme`), es gibt keine `tailwind.config.js`.
+  Farben über die CSS-Variablen dort. Dark/Light über `ThemeProvider` in `src/assets/providers/`,
+  Variante `dark` per `.dark`-Klasse.
+- `cn()` nutzt tailwind-merge 3: Eine übergebene Textgröße (`text-lg`) entfernt **kein** `leading-*`
+  der Basis-Klassen mehr — Zeilenhöhe bei Bedarf explizit setzen (z.B. `CardTitle`, `Label`).
 
 ### SEO (manuell gepflegt — nichts generiert das)
 
@@ -64,8 +87,9 @@ Kein Test-Runner eingerichtet — Verifikation läuft über `bun run build` (Typ
 
 ### Performance / Barrierefreiheit
 
-- Three.js / React Three Fiber, Framer Motion und tsparticles sind die schweren Brocken.
-  Neue schwere Abhängigkeit oder 3D-Szene: lazy laden und Bundle-Auswirkung nennen.
+- Framer Motion, zod, react-router und react-query sind die schweren Brocken im Main-Chunk.
+  Neue schwere Abhängigkeit: lazy laden und Bundle-Auswirkung nennen. Icons immer einzeln
+  importieren (nie `import * as`), sonst landet das ganze Icon-Set im Bundle.
 - Animationen `prefers-reduced-motion` respektieren.
 - Interaktive Elemente brauchen erreichbaren Fokus und Accessible Name; Radix-Primitives nutzen
   statt `div` mit `onClick`.
