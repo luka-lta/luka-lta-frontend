@@ -12,7 +12,6 @@ function RedirectLink() {
     const [{ data: targetUrl, isLoading, isError }] = useTrackClick(clickTag);
 
     const [timeLeft, setTimeLeft] = useState(initialDelay);
-    const [progress, setProgress] = useState(100);
 
     useEffect(() => {
         if (!targetUrl?.redirectUrl) return;
@@ -31,9 +30,7 @@ function RedirectLink() {
         return () => clearInterval(timer);
     }, [targetUrl]);
 
-    useEffect(() => {
-        setProgress((timeLeft / initialDelay) * 100);
-    }, [timeLeft]);
+    const progress = (timeLeft / initialDelay) * 100;
 
     if (isLoading) {
         return <div className="flex items-center justify-center min-h-screen">Loading...</div>;

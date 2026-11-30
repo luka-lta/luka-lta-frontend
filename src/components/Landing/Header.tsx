@@ -40,15 +40,12 @@ function LanguageSwitcher() {
 }
 
 export default function Header() {
-    const [mounted, setMounted] = useState(false)
     const [mobileOpen, setMobileOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const { theme, setTheme } = useTheme()
     const { t } = useTranslation()
     const location = useLocation()
     const navigate = useNavigate()
-
-    useEffect(() => setMounted(true), [])
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40)
@@ -124,19 +121,17 @@ export default function Header() {
 
                 {/* Right */}
                 <div className="flex items-center gap-2">
-                    {mounted && <LanguageSwitcher />}
+                    <LanguageSwitcher />
 
-                    {mounted && (
-                        <button
-                            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                            aria-label="Toggle theme"
-                            className="flex h-9 w-9 items-center justify-center rounded-full border border-border/60 bg-card/80 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                        >
-                            {theme === "dark"
-                                ? <SunIcon className="h-4 w-4" />
-                                : <MoonIcon className="h-4 w-4" />}
-                        </button>
-                    )}
+                    <button
+                        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                        aria-label="Toggle theme"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-border/60 bg-card/80 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                    >
+                        {theme === "dark"
+                            ? <SunIcon className="h-4 w-4" />
+                            : <MoonIcon className="h-4 w-4" />}
+                    </button>
 
                     <button
                         onClick={() => setMobileOpen(!mobileOpen)}
