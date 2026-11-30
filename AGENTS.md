@@ -28,7 +28,9 @@ lint, test und build bei jedem PR aus. Paketmanager ist ausschließlich `bun` (`
 Die Version steht in `package.json`, wird beim Build als `__APP_VERSION__` eingesetzt und im Footer
 angezeigt. **Jeder PR erhöht die Version von Hand** in `package.json` — die CI lehnt PRs ab, deren
 Version nicht höher ist als auf master. Nach dem Merge legt `.github/workflows/release.yml` zur
-neuen Version den Tag und ein GitHub Release mit den Commits seit dem letzten Tag an.
+neuen Version den Tag und ein GitHub Release an. Die Notes generiert GitHub aus den gemergten PRs
+(Titel + Link), gruppiert nach Label (`.github/release.yml`): PR-Titel aussagekräftig formulieren
+und `enhancement` / `bug` / `documentation` setzen, sonst landet er unter „Weitere Änderungen“.
 
 | Änderung | Version |
 |---|---|
