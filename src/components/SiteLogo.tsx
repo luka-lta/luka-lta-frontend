@@ -1,26 +1,16 @@
-import {Link} from "react-router";
+import Image from "next/image";
 
-interface SiteLogoProps {
-    className?: string
-}
+/** Eigene Größe des Logos in px; die angezeigte Größe kommt per className */
+const LOGO_SIZE = 32;
 
 export function LdsIcon({ className }: { className?: string }) {
     return (
-        <img
+        <Image
             src="/lds-icon.svg"
             alt="Luka Dev Studio"
+            width={LOGO_SIZE}
+            height={LOGO_SIZE}
             className={className}
         />
-    )
-}
-
-export default function SiteLogo({className}: SiteLogoProps) {
-    return (
-        <Link to="/" className={className}>
-            <div className="flex items-center justify-center">
-                <LdsIcon className="h-8 w-8 shrink-0 rounded-lg" />
-                <span className="ml-2 text-xl font-bold tracking-tight">Luka Dev Studio</span>
-            </div>
-        </Link>
     )
 }

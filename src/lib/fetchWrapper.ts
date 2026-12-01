@@ -1,16 +1,8 @@
-import {ApiResponseSchema, ApiSchema} from "@/lib/ApiSchema.ts";
+import {ApiResponseSchema, ApiSchema} from "@/lib/ApiSchema";
 
 export class FetchWrapper {
     private readonly baseUrl: string;
-    static baseUrl: string;
-    static routes: Record<string, string>;
-
-    static {
-        this.baseUrl = import.meta.env.VITE_API_URL;
-        this.routes = {
-            login: import.meta.env.VITE_API_LOGIN_ROUTE,
-        };
-    }
+    static baseUrl: string = process.env.VITE_API_URL ?? '';
 
     constructor(baseUrl: string) {
         this.baseUrl = baseUrl;
@@ -22,7 +14,7 @@ export class FetchWrapper {
         body?: unknown,
         headers: HeadersInit = {}
     ): Promise<ApiSchema> {
-        const apiKey = import.meta.env.VITE_API_KEY;
+        const apiKey = process.env.VITE_API_KEY ?? '';
         const config: RequestInit = {
             method,
             headers: {
@@ -54,13 +46,5 @@ export class FetchWrapper {
 
     post(endpoint: string, body?: unknown, headers?: HeadersInit): Promise<ApiSchema> {
         return this.request(endpoint, 'POST', body, headers);
-    }
-
-    put(endpoint: string, body: unknown, headers?: HeadersInit): Promise<ApiSchema> {
-        return this.request(endpoint, 'PUT', body, headers);
-    }
-
-    delete(endpoint: string, headers?: HeadersInit): Promise<ApiSchema> {
-        return this.request(endpoint, 'DELETE', undefined, headers);
     }
 }

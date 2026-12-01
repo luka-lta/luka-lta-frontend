@@ -17,7 +17,7 @@ My personal portfolio website — a place to showcase my projects, skills, and j
 
 | Technology | Description |
 |------------|-------------|
-| ⚡ **Vite** | Lightning-fast build tool & dev server |
+| ▲ **Next.js** | App Router with static rendering, ISR and localized routes (`/de`, `/en`) |
 | 🔷 **TypeScript** | Type safety for maintainable, error-resistant code |
 | 🎨 **shadcn/ui** | Modern, accessible UI components |
 
@@ -27,13 +27,13 @@ My personal portfolio website — a place to showcase my projects, skills, and j
 
 ```text
 ├── src/
-│   ├── components/     # Reusable UI components
-│   ├── pages/          # Page components
-│   └── main.tsx        # Entry point
-├── public/             # Static files
-│   ├── static/         # Images, icons, fonts
-├── index.html
-├── vite.config.ts
+│   ├── app/            # Routes (app/[lang]/…) with colocated _components/_lib, sitemap, API route
+│   ├── components/     # Shared UI (layout, theme, shadcn/ui)
+│   ├── i18n/           # Locales and translations
+│   ├── lib/            # Data access, metadata, helpers
+│   └── proxy.ts        # Redirects paths without a language prefix
+├── public/             # Static files (robots.txt, app-ads.txt, icons)
+├── next.config.ts
 └── tsconfig.json
 ```
 
@@ -43,8 +43,8 @@ My personal portfolio website — a place to showcase my projects, skills, and j
 
 ### Prerequisites
 
-- **Node.js** `>= 20.19` or `>= 22.12`
-- **npm** or **pnpm**
+- **Node.js** `>= 22`
+- **Bun**
 
 ### Run Locally
 
@@ -54,20 +54,20 @@ git clone https://github.com/luka-lta/luka-lta-frontend.git
 cd portfolio
 
 # Install dependencies
-npm install
+bun install
 
-# Start the development server
-npm run dev
+# Start the development server (http://localhost:3000)
+bun run dev
 ```
 
 ### Create a Build
 
 ```bash
 # Production build
-npm run build
+bun run build
 
-# Preview the build locally
-npm run preview
+# Serve the build locally
+bun run start
 ```
 
 ---
@@ -76,7 +76,8 @@ npm run preview
 
 - 📱 **Responsive Design** – optimized for all screen sizes
 - 🌙 **Dark Mode** – easy on the eyes
-- ⚡ **Fast Load Times** – thanks to Vite & optimized builds
+- ⚡ **Fast Load Times** – prerendered pages and self-hosted fonts
+- 🌍 **Bilingual** – German and English under their own URLs
 - ♿ **Accessible** – barrier-free UI components via shadcn/ui
 
 ---

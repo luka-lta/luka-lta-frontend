@@ -1,12 +1,12 @@
 services:
-  nginx:
+  frontend:
     build:
       context: .
-      dockerfile: ./docker/nginx/Dockerfile
-    image: ghcr.io/luka-lta/luka-lta-frontend/frontend-nginx:production
-    container_name: luka-lta-frontend-nginx
+      dockerfile: ./docker/next/Dockerfile
+    image: ghcr.io/luka-lta/luka-lta-frontend/frontend:production
+    container_name: luka-lta-frontend
     ports:
-      - "80:80"
+      - "80:3000"
     networks:
       - luka-lta-frontend-network
 

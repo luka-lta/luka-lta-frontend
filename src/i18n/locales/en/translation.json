@@ -125,7 +125,6 @@
   },
   "project_page": {
     "back": "Back to home",
-    "not_found": "Project not found",
     "about": "About this project",
     "tech_stack": "Tech Stack",
     "links": "Links",
@@ -181,8 +180,16 @@
     "privacy_description": "Privacy policy of Luka Dev Studio: which data is collected, how it is used and which rights you have.",
     "impressum_title": "Legal Notice",
     "impressum_description": "Legal notice of Luka Dev Studio with provider identification, contact details and legal information.",
-    "not_found_title": "Page not found",
     "not_found_text": "Oops, the page you were looking for does not exist.",
-    "not_found_back": "Go to landing page"
+    "not_found_back": "Go to landing page",
+    "default_description": "Luka Dev Studio — freelance full stack web development for startups and businesses. Websites, landing pages & maintenance. React, TypeScript, PHP.",
+    "keywords": "Luka Dev Studio, freelancer, web development, web developer, web design, landing page, maintenance, full stack developer, React, TypeScript, PHP, Germany"
+  },
+  "redirect": {
+    "title": "Redirecting …",
+    "loading": "Loading …",
+    "error": "An error occurred",
+    "seconds": "seconds",
+    "description": "Redirecting to new page"
   }
 }
