@@ -125,7 +125,6 @@
   },
   "project_page": {
     "back": "Zurück zur Startseite",
-    "not_found": "Projekt nicht gefunden",
     "about": "Über dieses Projekt",
     "tech_stack": "Tech Stack",
     "links": "Links",
@@ -181,8 +180,16 @@
     "privacy_description": "Datenschutzerklärung von Luka Dev Studio: welche Daten erhoben werden, wofür sie genutzt werden und welche Rechte Sie haben.",
     "impressum_title": "Impressum",
     "impressum_description": "Impressum von Luka Dev Studio mit Anbieterkennzeichnung, Kontaktdaten und rechtlichen Hinweisen.",
-    "not_found_title": "Seite nicht gefunden",
     "not_found_text": "Die gesuchte Seite existiert leider nicht.",
-    "not_found_back": "Zur Startseite"
+    "not_found_back": "Zur Startseite",
+    "default_description": "Luka Dev Studio — Freelance Full Stack Webentwicklung für Startups und Unternehmen. Webseiten, Landingpages & Wartung. React, TypeScript, PHP.",
+    "keywords": "Luka Dev Studio, Freelancer, Webentwicklung, Webentwickler, Webdesign, Landingpage, Wartung, Full Stack Developer, React, TypeScript, PHP, Deutschland"
+  },
+  "redirect": {
+    "title": "Weiterleitung …",
+    "loading": "Lädt …",
+    "error": "Ein Fehler ist aufgetreten",
+    "seconds": "Sekunden",
+    "description": "Du wirst gleich weitergeleitet"
   }
 }

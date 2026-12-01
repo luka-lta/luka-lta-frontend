@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 
 function AnalyticsScript() {
@@ -7,9 +9,9 @@ function AnalyticsScript() {
         if (isLoaded.current) return;
 
         const script = document.createElement('script');
-        script.src = import.meta.env.VITE_SCRIPT_URL;
+        script.src = process.env.VITE_SCRIPT_URL ?? '';
         script.async = true;
-        script.setAttribute('data-site-id', import.meta.env.VITE_SITE_ID);
+        script.setAttribute('data-site-id', process.env.VITE_SITE_ID ?? '');
 
         script.onload = () => {
             isLoaded.current = true;

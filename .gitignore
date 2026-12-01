@@ -26,3 +26,8 @@ dist-ssr
 .vercel
 
 .openidea
+
+# Next.js
+.next
+next-env.d.ts
+*.tsbuildinfo
