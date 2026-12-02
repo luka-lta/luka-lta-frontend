@@ -26,10 +26,7 @@ function Links() {
     return (
         <>
             <Header />
-            <main className="relative min-h-screen bg-background">
-                {/* Background */}
-                <div className="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-size-[80px_80px] opacity-20" />
-                <div className="pointer-events-none fixed left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/10 blur-[130px]" />
+            <main className="relative min-h-screen">
 
                 <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col items-center px-6 py-16">
                     {/* Profile */}
@@ -39,24 +36,24 @@ function Links() {
                         transition={{ duration: 0.6 }}
                         className="mb-10 text-center"
                     >
-                        <div className="mb-6 inline-flex items-center justify-center rounded-full border-2 border-primary/30 p-1 shadow-[0_0_40px_hsl(var(--primary)/0.15)]">
+                        <div className="vitrine mb-6 inline-flex items-center justify-center rounded-full p-1.5">
                             <Avatar className="h-20 w-20">
                                 <AvatarImage
                                     src="https://avatars.githubusercontent.com/u/67432564?s=400&u=725e1ed64ea2108364b514fa74405600f168242b&v=4"
                                     alt="Luka Dev Studio"
                                 />
-                                <AvatarFallback className="text-xl font-bold">LL</AvatarFallback>
+                                <AvatarFallback className="text-xl font-semibold">LL</AvatarFallback>
                             </Avatar>
                         </div>
-                        <h1 className="mb-1 text-2xl font-black text-foreground">Luka Dev Studio</h1>
-                        <p className="font-mono text-sm text-[hsl(var(--teal))]">Code that ships.</p>
+                        <h1 className="mb-1 text-2xl font-semibold tracking-tight text-foreground">Luka Dev Studio</h1>
+                        <p className="text-sm text-muted-foreground">Code that ships</p>
                     </motion.div>
 
                     {/* Links */}
                     <div className="w-full space-y-3">
                         {linkList.isPending ? (
                             Array(4).fill(null).map((_, i) => (
-                                <Skeleton key={i} className="h-[66px] w-full rounded-2xl" />
+                                <Skeleton key={i} className="vitrine-plate h-[72px] w-full rounded-[1.25rem] bg-transparent" />
                             ))
                         ) : linkList.isError ? (
                             <p className="text-center text-sm text-destructive">{linkList.error.message}</p>

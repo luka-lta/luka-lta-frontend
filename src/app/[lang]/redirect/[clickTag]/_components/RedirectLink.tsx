@@ -1,6 +1,7 @@
 "use client"
 
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { GlassCard } from '@/components/vitrine/GlassCard';
 import { Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTrackClick } from "@/app/[lang]/redirect/[clickTag]/_lib/useTrackClick";
@@ -43,19 +44,19 @@ function RedirectLink({ clickTag }: RedirectLinkProps) {
     }
 
     if (isError) {
-        return <div className="flex items-center justify-center min-h-screen text-red-500">{t('redirect.error')}</div>;
+        return <div className="flex items-center justify-center min-h-screen text-destructive">{t('redirect.error')}</div>;
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-linear-to-b from-background to-muted/50 p-4">
-            <Card className="w-full max-w-md shadow-lg border-muted">
+        <div className="flex flex-col items-center justify-center min-h-screen p-4">
+            <GlassCard className="w-full max-w-md">
                 <CardHeader className="pb-4">
-                    <CardTitle className="text-2xl leading-8 font-bold text-center">{t('redirect.title')}</CardTitle>
+                    <CardTitle className="text-2xl leading-8 font-semibold text-center">{t('redirect.title')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-8 pb-6">
                     <div className="flex flex-col items-center justify-center">
                         <div className="relative flex items-center justify-center">
-                            <div className="w-32 h-32 rounded-full bg-muted flex items-center justify-center">
+                            <div className="vitrine-plate w-32 h-32 rounded-full flex items-center justify-center">
                                 <svg className="absolute w-32 h-32 transform -rotate-90">
                                     <circle
                                         cx="64"
@@ -66,11 +67,11 @@ function RedirectLink({ clickTag }: RedirectLinkProps) {
                                         strokeWidth="12"
                                         strokeDasharray="364.4"
                                         strokeDashoffset={364.4 - (364.4 * progress) / 100}
-                                        className="text-primary transition-all duration-1000 ease-in-out"
+                                        className="text-primary transition-[stroke-dashoffset] duration-1000 ease-out"
                                     />
                                 </svg>
                                 <div className="z-10 flex flex-col items-center">
-                                    <span className="text-4xl font-bold">{timeLeft}</span>
+                                    <span className="text-4xl font-semibold">{timeLeft}</span>
                                     <span className="text-xs text-muted-foreground">{t('redirect.seconds')}</span>
                                 </div>
                             </div>
@@ -83,7 +84,7 @@ function RedirectLink({ clickTag }: RedirectLinkProps) {
                 </CardContent>
                 <CardFooter>
                 </CardFooter>
-            </Card>
+            </GlassCard>
         </div>
     );
 }

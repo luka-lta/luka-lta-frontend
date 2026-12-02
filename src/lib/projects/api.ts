@@ -1,4 +1,5 @@
 import { projectListSchema, projectResultSchema, type Project } from "@/lib/projects/schema";
+import { isDummyDataEnabled, loadDummyProjects } from "@/lib/dummy/dummyData";
 
 const API_URL = process.env.VITE_API_URL ?? "";
 
@@ -11,6 +12,10 @@ function projectsUrl(path: string): string {
 }
 
 export async function fetchProjects(): Promise<Project[]> {
+    if (isDummyDataEnabled) {
+        return projectListSchema.parse(await loadDummyProjects()).projects;
+    }
+
     const response = await fetch(projectsUrl("/projects"));
 
     if (!response.ok) {
@@ -23,6 +28,11 @@ export async function fetchProjects(): Promise<Project[]> {
 }
 
 export async function fetchProject(slug: string): Promise<Project | null> {
+    if (isDummyDataEnabled) {
+        const projects = projectListSchema.parse(await loadDummyProjects()).projects;
+        return projects.find((project) => project.slug === slug) ?? null;
+    }
+
     const response = await fetch(projectsUrl(`/projects/${encodeURIComponent(slug)}`));
 
     // Ein unbekannter oder unsichtbarer Slug ist kein Fehler, sondern "nicht da" —

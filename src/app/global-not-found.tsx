@@ -23,9 +23,9 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript('ui-theme', 'dark') }} />
       </head>
       <body>
-        <main className="flex min-h-dvh flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-md text-center">
-            <h1 className="text-9xl font-bold tracking-tight text-primary">404</h1>
+        <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+          <div className="vitrine mx-auto w-full max-w-md p-10 text-center">
+            <h1 className="text-8xl font-semibold tracking-[-0.04em] text-[hsl(var(--primary-ink))]">404</h1>
             {locales.map((locale) => {
               const { t } = createI18n(locale);
               return (
@@ -35,7 +35,7 @@ export default function GlobalNotFound() {
                   </p>
                   <Link
                     href={localizePath(locale, '/')}
-                    className="mt-4 inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                    className="mt-4 inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                   >
                     {t('seo.not_found_back')}
                   </Link>

@@ -32,10 +32,8 @@ function Project({ project }: ProjectProps) {
         <>
             <Header />
 
-            <div className="relative min-h-screen bg-background">
+            <div className="relative min-h-screen">
                 {/* Background */}
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-size-[80px_80px] opacity-20" />
-                <div className="pointer-events-none absolute left-1/4 top-0 h-[400px] w-[400px] rounded-full bg-primary/10 blur-[120px]" />
 
                 <motion.div
                     key={project.slug}
@@ -54,7 +52,7 @@ function Project({ project }: ProjectProps) {
                         <Button
                             variant="ghost"
                             asChild
-                            className="gap-1.5 text-muted-foreground hover:text-foreground"
+                            className="gap-1.5 rounded-full text-muted-foreground hover:bg-[hsl(var(--case-strong))] hover:text-foreground"
                         >
                             <Link href={localizedPath('/')}>
                                 <ArrowLeft className="h-4 w-4" />
@@ -64,17 +62,18 @@ function Project({ project }: ProjectProps) {
                     </motion.div>
 
                     {/* Screenshot carousel */}
+                    {project.screenshots.length > 0 && (
                     <motion.div
                         initial={{ opacity: 0, scale: 0.97 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.15, duration: 0.5 }}
-                        className="mb-10 overflow-hidden rounded-2xl border border-border/60 bg-card shadow-2xl"
+                        className="vitrine mb-10 overflow-hidden p-3 sm:p-4"
                     >
                         <Carousel>
                             <CarouselContent>
                                 {project.screenshots.map((screenshot, index) => (
                                     <CarouselItem key={screenshot.id}>
-                                        <div className="relative aspect-video w-full overflow-hidden bg-card">
+                                        <div className="vitrine-plate relative aspect-video w-full overflow-hidden rounded-xl">
                                             <Image
                                                 src={screenshot.url}
                                                 alt={screenshot.alt ?? `${project.name} screenshot ${index + 1}`}
@@ -97,6 +96,7 @@ function Project({ project }: ProjectProps) {
                             )}
                         </Carousel>
                     </motion.div>
+                    )}
 
                     {/* Title row */}
                     <motion.div
@@ -107,20 +107,20 @@ function Project({ project }: ProjectProps) {
                     >
                         <div>
                             <div className="mb-3 flex flex-wrap items-center gap-2">
-                                <span className="section-badge">{project.role}</span>
-                                <span className="section-badge">{project.year}</span>
+                                {project.role && <span className="vitrine-plate case-label rounded-full px-3 py-1 text-muted-foreground">{project.role}</span>}
+                                {project.year && <span className="vitrine-plate case-label rounded-full px-3 py-1 text-muted-foreground">{project.year}</span>}
                                 {project.isClientProject && (
-                                    <span className="section-badge">{t('project_page.client_project')}</span>
+                                    <span className="vitrine-plate case-label rounded-full px-3 py-1 text-muted-foreground">{t('project_page.client_project')}</span>
                                 )}
                             </div>
-                            <h1 className="text-4xl font-black tracking-tight text-foreground md:text-5xl">
+                            <h1 className="text-4xl font-semibold tracking-[-0.03em] text-foreground md:text-6xl">
                                 {project.name}
                             </h1>
                         </div>
 
                         <div className="flex shrink-0 items-center gap-3">
                             {project.repositoryUrl && (
-                                <Button variant="outline" className="gap-2 rounded-full" asChild>
+                                <Button variant="ghost" className="vitrine-plate gap-2 rounded-full hover:bg-transparent hover:border-teal/60" asChild>
                                     <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
                                         <LuGithub className="h-4 w-4" />
                                         {t('project_page.repository')}
@@ -148,7 +148,7 @@ function Project({ project }: ProjectProps) {
                         >
                             {statsLoading ? (
                                 Array(3).fill(null).map((_, i) => (
-                                    <div key={i} className="h-9 w-24 animate-pulse rounded-full bg-card" />
+                                    <div key={i} className="vitrine-plate h-9 w-24 animate-pulse rounded-full" />
                                 ))
                             ) : stats ? (
                                 <>
@@ -156,7 +156,7 @@ function Project({ project }: ProjectProps) {
                                     <StatChip icon={GitFork} label={stats.forks_count.toLocaleString()} suffix={t('project_page.stats_forks')} />
                                     <StatChip icon={CircleDot} label={stats.open_issues_count.toLocaleString()} suffix={t('project_page.stats_issues')} />
                                     {stats.language && (
-                                        <span className="section-badge">{stats.language}</span>
+                                        <span className="vitrine-plate case-label rounded-full px-3 py-1 text-muted-foreground">{stats.language}</span>
                                     )}
                                 </>
                             ) : null}
@@ -172,10 +172,10 @@ function Project({ project }: ProjectProps) {
                             transition={{ delay: 0.3 }}
                             className="lg:col-span-2"
                         >
-                            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                            <h2 className="case-label mb-4 text-muted-foreground">
                                 {t('project_page.about')}
                             </h2>
-                            <p className="text-lg leading-relaxed text-foreground/90">
+                            <p className="max-w-[68ch] text-lg leading-relaxed text-foreground/90">
                                 {project.description}
                             </p>
                         </motion.div>
@@ -188,8 +188,8 @@ function Project({ project }: ProjectProps) {
                             className="flex flex-col gap-4"
                         >
                             {/* Tech Stack */}
-                            <div className="rounded-2xl border border-border/60 bg-card p-5">
-                                <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                            <div className="vitrine p-6">
+                                <h3 className="case-label mb-4 text-muted-foreground">
                                     {t('project_page.tech_stack')}
                                 </h3>
                                 <div className="flex flex-wrap gap-2">
@@ -197,7 +197,7 @@ function Project({ project }: ProjectProps) {
                                         <Badge
                                             key={tech}
                                             variant="secondary"
-                                            className="rounded-full px-3 py-1 text-xs"
+                                            className="vitrine-plate rounded-full bg-transparent px-3 py-1 text-xs font-normal text-foreground"
                                         >
                                             {tech}
                                         </Badge>
@@ -206,8 +206,8 @@ function Project({ project }: ProjectProps) {
                             </div>
 
                             {/* Links */}
-                            <div className="rounded-2xl border border-border/60 bg-card p-5">
-                                <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                            <div className="vitrine p-6">
+                                <h3 className="case-label mb-4 text-muted-foreground">
                                     {t('project_page.links')}
                                 </h3>
                                 <div className="flex flex-col gap-3">
@@ -216,7 +216,7 @@ function Project({ project }: ProjectProps) {
                                             href={project.repositoryUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="group flex items-center gap-3 rounded-xl border border-border/60 bg-background px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                                            className="vitrine-plate group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:border-teal/60 hover:text-foreground"
                                         >
                                             <LuGithub className="h-4 w-4 shrink-0" />
                                             <span className="truncate">{project.repositoryOwner}/{project.repositoryName}</span>
@@ -228,7 +228,7 @@ function Project({ project }: ProjectProps) {
                                             href={project.websiteUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="group flex items-center gap-3 rounded-xl border border-border/60 bg-background px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                                            className="vitrine-plate group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:border-teal/60 hover:text-foreground"
                                         >
                                             <Globe className="h-4 w-4 shrink-0" />
                                             <span>{t('project_page.live_demo')}</span>
@@ -249,8 +249,8 @@ function Project({ project }: ProjectProps) {
 
 function StatChip({ icon: Icon, label, suffix }: { icon: React.ElementType; label: string; suffix: string }) {
     return (
-        <div className="flex items-center gap-2 rounded-full border border-border/60 bg-card px-4 py-2 text-sm text-muted-foreground">
-            <Icon className="h-3.5 w-3.5 text-primary" />
+        <div className="vitrine-plate flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground">
+            <Icon className="h-3.5 w-3.5 text-[hsl(var(--primary-ink))]" aria-hidden />
             <span className="font-semibold text-foreground">{label}</span>
             <span>{suffix}</span>
         </div>

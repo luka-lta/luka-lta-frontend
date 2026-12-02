@@ -11,23 +11,42 @@
   "hero": {
     "available": "Verfügbar für Projekte",
     "role": "Freelance Webentwickler für Unternehmen",
-    "description": "Ich entwickle moderne, skalierbare Webanwendungen – vom Backend bis zum polierten Frontend. Lassen Sie uns Ihr Projekt gemeinsam umsetzen.",
-    "cta_contact": "Kontakt aufnehmen",
-    "cta_projects": "Projekte ansehen"
+    "description": "Ich entwickle Webseiten und Webanwendungen für Unternehmen – vom Backend in PHP bis zur Oberfläche in React. Sie sprechen dabei direkt mit mir.",
+    "cta_projects": "Projekte ansehen",
+    "headline_1": "Webseiten &",
+    "headline_2": "Webanwendungen.",
+    "headline_3": "Direkt vom Entwickler.",
+    "response": "Antwort innerhalb eines Werktags",
+    "portrait_alt": "Luka Liebenthal in der Abenddämmerung, von hinten",
+    "label_name": "Name",
+    "label_location": "Ort",
+    "label_stack": "Stack"
   },
   "about": {
     "badge": "Über mich",
-    "headline_1": "Ideen",
-    "headline_2": "in Realität umsetzen",
+    "headline_1": "Ein Ansprechpartner",
+    "headline_2": "vom Server bis zum Button",
     "body": "Ich bin ein Full-Stack-Entwickler mit Fokus auf Webanwendungen, Backend-Architekturen und Automatisierung. Mit Expertise in PHP, TypeScript, Docker, MySQL und Elasticsearch entwickle ich skalierbare, performante Lösungen für moderne Unternehmen.",
-    "stat_experience": "Jahre Erfahrung",
-    "stat_projects": "Projekte umgesetzt",
-    "stat_technologies": "Technologien"
+    "principle_fullstack_title": "Full-Stack",
+    "principle_fullstack_body": "Vom Backend bis zum Frontend – React, TypeScript, PHP, Datenbanken. Keine Übergaben.",
+    "principle_fast_title": "Schnell live",
+    "principle_fast_body": "Von der Idee zum veröffentlichten Produkt – zügig und ohne Abstriche bei der Qualität.",
+    "principle_direct_title": "Direkter Draht",
+    "principle_direct_body": "Keine Agentur dazwischen. Sie sprechen mit dem Entwickler, der Ihr Produkt baut."
   },
   "projects": {
     "badge": "Projekte",
     "headline": "Was ich gebaut habe",
-    "view_details": "Projektdetails ansehen"
+    "view_details": "Projektdetails ansehen",
+    "count": "{{count}} Projekte – von Kundenarbeit bis Open Source",
+    "show_less": "Weniger anzeigen",
+    "label_type": "Art",
+    "label_year": "Jahr",
+    "label_stack": "Stack",
+    "type_client": "Kundenprojekt",
+    "type_own": "Eigenes Projekt",
+    "show_more_one": "{{count}} weiteres Projekt",
+    "show_more_other": "{{count}} weitere Projekte"
   },
   "skills": {
     "badge": "Skills",
@@ -42,7 +61,7 @@
   "services": {
     "badge": "Leistungen",
     "headline": "Was ich anbiete",
-    "subheadline": "Professionelle Webentwicklung, maßgeschneidert für Ihr Unternehmen.",
+    "subheadline": "Professionelle Webentwicklung, maßgeschneidert für Ihr Unternehmen",
     "cta": "Projekt besprechen",
     "websites": {
       "title": "Webseiten & Landingpages",
@@ -52,6 +71,12 @@
         "Mobile-first responsive Layouts",
         "Schnelle Ladezeiten & SEO-optimiert",
         "CMS-Integration auf Anfrage"
+      ],
+      "terms": [
+        "Design",
+        "Layout",
+        "Tempo",
+        "Inhalte"
       ]
     },
     "maintenance": {
@@ -62,13 +87,19 @@
         "Abhängigkeits- und Sicherheitsupdates",
         "Neue Features & Iterationen",
         "Prioritätsreaktion bei kritischen Problemen"
+      ],
+      "terms": [
+        "Betrieb",
+        "Updates",
+        "Ausbau",
+        "Notfall"
       ]
     }
   },
   "timeline": {
     "badge": "Werdegang",
     "headline": "Die Geschichte meiner Entwicklung",
-    "continuing": "Und die Reise geht weiter…",
+    "continuing": "Heute: freiberuflich als Luka Dev Studio",
     "events": {
       "graduated_school": {
         "title": "Mittlere Reife erworben",
@@ -86,12 +117,11 @@
   },
   "contact": {
     "badge": "Kontakt",
-    "headline_1": "Lassen Sie uns gemeinsam",
-    "headline_2": "etwas Besonderes bauen",
-    "subtext": "Erzählen Sie mir von Ihrem Projekt – ich melde mich innerhalb eines Werktags.",
-    "response_badge": "Antwort innerhalb von 24 Stunden",
+    "headline_1": "Erzählen Sie mir",
+    "headline_2": "von Ihrem Projekt",
+    "subtext": "Ich melde mich innerhalb eines Werktags",
     "questions_headline": "Bereit für Ihr Projekt?",
-    "questions_body": "Ich plane einen kurzen Discovery-Call, um Ihre Ziele und den Zeitplan zu verstehen. Lieber per E-Mail?",
+    "questions_body": "Ich schlage ein kurzes Erstgespräch vor, um Ziele und Zeitplan zu klären. Lieber per E-Mail?",
     "label_name": "Vollständiger Name",
     "label_email": "E-Mail",
     "label_phone": "Telefonnummer",
@@ -104,7 +134,7 @@
     "sending": "Wird gesendet…",
     "success": "Nachricht gesendet! Ich melde mich in Kürze.",
     "error": "Etwas ist schiefgelaufen. Bitte erneut versuchen oder direkt per E-Mail schreiben.",
-    "privacy_text": "Mit dem Absenden stimmen Sie unserer",
+    "privacy_text": "Hinweise zur Verarbeitung Ihrer Daten finden Sie in der",
     "privacy_link": "Datenschutzerklärung",
     "validation": {
       "name_required": "Bitte geben Sie Ihren Namen ein.",
@@ -114,14 +144,12 @@
     }
   },
   "footer": {
-    "tagline": "Luka Dev Studio — Freelance Webentwicklung für Startups und moderne Unternehmen.",
-    "newsletter_label": "Auf dem Laufenden bleiben",
-    "newsletter_placeholder": "E-Mail eingeben",
-    "newsletter_aria": "Abonnieren",
+    "tagline": "Luka Dev Studio — Freelance Webentwicklung für Startups und moderne Unternehmen",
     "legal": "Rechtliches",
     "privacy": "Datenschutz",
     "impressum": "Impressum",
-    "copyright": "© 2026 Luka Dev Studio. Alle Rechte vorbehalten."
+    "copyright": "© 2026 Luka Dev Studio. Alle Rechte vorbehalten.",
+    "menu": "Seiten"
   },
   "project_page": {
     "back": "Zurück zur Startseite",
@@ -197,5 +225,8 @@
     "text": "Die Seite konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.",
     "retry": "Erneut versuchen",
     "back": "Zur Startseite"
+  },
+  "a11y": {
+    "scroll_to_top": "Nach oben scrollen"
   }
 }

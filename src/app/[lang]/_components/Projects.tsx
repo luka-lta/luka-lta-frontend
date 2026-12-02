@@ -1,8 +1,6 @@
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { LuGithub } from "react-icons/lu"
-import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
 import Link from "next/link"
 import { useLocalizedPath } from "@/i18n/useLocale"
@@ -10,16 +8,18 @@ import { useProjects } from "@/lib/projects/useProjects"
 import type { Project } from "@/lib/projects/schema"
 import { useTranslation } from "react-i18next"
 import { track } from "@/lib/analytics"
+import { CaseLabel } from "@/components/vitrine/CaseLabel"
 
 const INITIAL_VISIBLE = 2
+/** Maximal angezeigte Technologien auf dem Schild einer Vitrine */
+const MAX_STACK_ITEMS = 4
 
-interface CardProps {
+interface CaseProps {
     project: Project
-    index: number
     featured?: boolean
 }
 
-function ProjectCard({ project, index, featured = false }: CardProps) {
+function ProjectCase({ project, featured = false }: CaseProps) {
     const localizedPath = useLocalizedPath()
     const projectPath = localizedPath(`/project/${project.slug}`)
     const { t } = useTranslation()
@@ -30,138 +30,87 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
     const imageUrl =
         project.cover?.url ?? project.screenshots[0]?.url ?? project.logo?.url ?? null
 
+    const stack = project.techStack.slice(0, MAX_STACK_ITEMS).join(" · ")
+    // Ohne Bild trägt das Schild die Vitrine allein, statt einer leeren Glasfläche
+    const hasImage = imageUrl !== null
+    const isWide = featured && hasImage
+
     return (
-        <motion.article
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.07 }}
-            whileHover={{ y: -5 }}
-            className={`group relative overflow-hidden rounded-2xl border border-border/60 bg-background transition-all duration-300 hover:border-primary/30 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.2)] ${
-                featured ? 'md:grid md:grid-cols-2' : ''
+        <article
+            className={`vitrine vitrine-interactive group grid gap-6 p-3 sm:p-4 ${
+                isWide ? 'lg:grid-cols-11 lg:gap-8' : ''
             }`}
         >
-            {/* Screenshot */}
-            <div className={`relative overflow-hidden bg-secondary ${featured ? 'aspect-16/10 md:aspect-auto' : 'aspect-16/10'}`}>
-                {imageUrl && (
+            {imageUrl && (
+                <div className={`vitrine-plate relative aspect-16/10 overflow-hidden rounded-xl ${isWide ? 'lg:col-span-7' : ''}`}>
                     <Image
                         src={imageUrl}
                         alt={project.name}
                         fill
-                        sizes="(min-width: 768px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-103"
+                        sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+                        className="object-cover"
                     />
-                )}
-            </div>
-
-            {/* Content */}
-            <div className={`p-6 ${featured ? 'md:flex md:flex-col md:justify-between md:p-10' : ''}`}>
-                {/* Index + badges */}
-                <div className="mb-4 flex items-center justify-between">
-                    <span className="font-mono text-xs text-muted-foreground/40">
-                        {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div className="flex items-center gap-2">
-                        {project.isClientProject && (
-                            <span className="rounded-full border border-[hsl(var(--teal))]/30 bg-[hsl(var(--teal))]/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[hsl(var(--teal))]">
-                                Client
-                            </span>
-                        )}
-                        {project.year && (
-                            <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">
-                                {project.year}
-                            </span>
-                        )}
-                    </div>
                 </div>
+            )}
 
+            <div className={`flex flex-col justify-between gap-6 px-3 pb-3 ${isWide ? 'lg:col-span-4 lg:py-6 lg:pr-6' : ''} ${hasImage ? '' : 'pt-4 sm:pt-6'}`}>
                 <div>
-                    <h3 className={`mb-2 font-black tracking-tight text-foreground transition-colors group-hover:text-primary ${featured ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
-                        {/* Gestreckter Link: das ::after deckt die ganze Karte ab, so bleibt sie ein echter,
+                    <h3 className={`font-semibold tracking-tight ${featured ? 'text-3xl md:text-4xl' : 'text-xl'}`}>
+                        {/* Gestreckter Link: das ::after deckt die ganze Vitrine ab, so bleibt sie ein echter,
                             crawlbarer Link, ohne den GitHub-Link darin zu verschachteln */}
                         <Link
                             href={projectPath}
                             aria-label={`${t('projects.view_details')} — ${project.name}`}
                             onClick={() => track('project_click', { id: project.slug, title: project.name, featured })}
-                            className="rounded-2xl after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-primary"
+                            className="after:absolute after:inset-0 after:rounded-[1.25rem] focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-teal"
                         >
                             {project.name}
                         </Link>
                     </h3>
                     {project.shortDescription && (
-                        <p className={`mb-5 leading-relaxed text-muted-foreground ${featured ? 'text-base' : 'line-clamp-2 text-sm'}`}>
+                        <p className={`mt-3 leading-relaxed text-muted-foreground ${featured ? '' : 'line-clamp-2 text-sm'}`}>
                             {project.shortDescription}
                         </p>
                     )}
                 </div>
 
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.slice(0, featured ? 5 : 3).map((tag) => (
-                        <Badge key={tag} variant="secondary" className="rounded-md text-[11px] font-normal">
-                            {tag}
-                        </Badge>
-                    ))}
-                    {project.techStack.length > (featured ? 5 : 3) && (
-                        <Badge variant="secondary" className="rounded-md text-[11px] font-normal">
-                            +{project.techStack.length - (featured ? 5 : 3)}
-                        </Badge>
-                    )}
+                <div className="flex items-end justify-between gap-4 border-t border-[hsl(var(--case-edge))] pt-4">
+                    <CaseLabel
+                        fields={[
+                            { term: t('projects.label_type'), value: t(project.isClientProject ? 'projects.type_client' : 'projects.type_own') },
+                            ...(project.year ? [{ term: t('projects.label_year'), value: project.year }] : []),
+                            ...(stack ? [{ term: t('projects.label_stack'), value: stack }] : []),
+                        ]}
+                    />
+                    <div className="relative z-10 flex shrink-0 gap-2">
+                        {project.repositoryUrl && (
+                            <a
+                                href={project.repositoryUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${project.name} GitHub`}
+                                className="vitrine-plate flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+                            >
+                                <LuGithub className="h-4 w-4" aria-hidden />
+                            </a>
+                        )}
+                        <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors group-hover:bg-teal group-hover:text-[#0D0D0F]">
+                            <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                    </div>
                 </div>
             </div>
-
-            {/* Hover actions */}
-            <div className="pointer-events-none absolute right-4 top-4 z-10 flex gap-2 opacity-0 transition-all duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
-                {project.repositoryUrl && (
-                    <a
-                        href={project.repositoryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.name} GitHub`}
-                        className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground backdrop-blur-xs transition-colors hover:text-primary"
-                    >
-                        <LuGithub className="h-3.5 w-3.5" />
-                    </a>
-                )}
-                <div aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                </div>
-            </div>
-        </motion.article>
+        </article>
     )
 }
 
-function FeaturedCardSkeleton() {
+function CaseSkeleton({ featured = false }: { featured?: boolean }) {
     return (
-        <div className="mb-4 animate-pulse overflow-hidden rounded-2xl border border-border/60 bg-background md:grid md:grid-cols-2">
-            <div className="aspect-16/10 bg-secondary md:aspect-auto" />
-            <div className="p-6 md:flex md:flex-col md:justify-between md:p-10">
-                <div className="mb-4 h-4 w-8 rounded bg-secondary" />
-                <div>
-                    <div className="mb-3 h-8 w-2/3 rounded bg-secondary" />
-                    <div className="mb-5 h-16 w-full rounded bg-secondary" />
-                </div>
-                <div className="flex gap-1.5">
-                    <div className="h-5 w-16 rounded bg-secondary" />
-                    <div className="h-5 w-16 rounded bg-secondary" />
-                </div>
-            </div>
-        </div>
-    )
-}
-
-function CardSkeleton() {
-    return (
-        <div className="animate-pulse overflow-hidden rounded-2xl border border-border/60 bg-background">
-            <div className="aspect-16/10 bg-secondary" />
-            <div className="p-6">
-                <div className="mb-4 h-4 w-8 rounded bg-secondary" />
-                <div className="mb-3 h-5 w-2/3 rounded bg-secondary" />
-                <div className="mb-5 h-10 w-full rounded bg-secondary" />
-                <div className="flex gap-1.5">
-                    <div className="h-5 w-16 rounded bg-secondary" />
-                    <div className="h-5 w-16 rounded bg-secondary" />
-                </div>
+        <div className={`vitrine grid animate-pulse gap-6 p-4 ${featured ? 'lg:grid-cols-11' : ''}`}>
+            <div className={`vitrine-plate aspect-16/10 rounded-xl ${featured ? 'lg:col-span-7' : ''}`} />
+            <div className={`space-y-3 px-3 pb-3 ${featured ? 'lg:col-span-4 lg:py-6' : ''}`}>
+                <div className="vitrine-plate h-7 w-2/3 rounded-md" />
+                <div className="vitrine-plate h-12 w-full rounded-md" />
             </div>
         </div>
     )
@@ -172,6 +121,23 @@ interface ProjectsProps {
     initialProjects?: Project[]
 }
 
+function ProjectsHeading({ count }: { count?: number }) {
+    const { t } = useTranslation()
+
+    return (
+        <div className="mb-12 grid gap-6 md:grid-cols-11 md:items-end">
+            <h2 className="text-balance text-4xl font-semibold tracking-[-0.03em] md:col-span-7 md:text-6xl">
+                {t('projects.headline')}
+            </h2>
+            {count !== undefined && (
+                <p className="max-w-sm text-muted-foreground md:col-span-4">{t('projects.count', { count })}</p>
+            )}
+        </div>
+    )
+}
+
+const sectionClassName = "mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 md:py-28 lg:px-8"
+
 function Projects({ initialProjects }: ProjectsProps) {
     const { t } = useTranslation()
     const [showAll, setShowAll] = useState(false)
@@ -179,20 +145,13 @@ function Projects({ initialProjects }: ProjectsProps) {
 
     if (isLoading) {
         return (
-            <section id="projects" className="bg-card py-24 md:py-32">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                        <div>
-                            <p className="mb-5 font-mono text-xs text-muted-foreground/50">— 02</p>
-                            <h2 className="text-5xl font-black tracking-tight md:text-6xl">
-                                {t('projects.headline')}
-                            </h2>
-                        </div>
-                    </div>
-                    <FeaturedCardSkeleton />
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <CardSkeleton />
-                        <CardSkeleton />
+            <section id="projects" className={sectionClassName}>
+                <ProjectsHeading />
+                <div className="grid gap-4 lg:gap-6">
+                    <CaseSkeleton featured />
+                    <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+                        <CaseSkeleton />
+                        <CaseSkeleton />
                     </div>
                 </div>
             </section>
@@ -210,80 +169,33 @@ function Projects({ initialProjects }: ProjectsProps) {
     const hiddenCount = rest.length - INITIAL_VISIBLE
 
     return (
-        <section id="projects" className="bg-card py-24 md:py-32">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <section id="projects" className={sectionClassName}>
+            <ProjectsHeading count={projects.length} />
 
-                {/* Section header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
-                >
-                    <div>
-                        <p className="mb-5 font-mono text-xs text-muted-foreground/50">— 02</p>
-                        <h2 className="text-5xl font-black tracking-tight md:text-6xl">
-                            {t('projects.headline')}
-                        </h2>
-                    </div>
-                    <p className="max-w-xs text-sm text-muted-foreground md:text-right">
-                        {projects.length} Projekte — von Client-Arbeit bis Open Source
-                    </p>
-                </motion.div>
-
-                {/* Featured first project */}
-                <div className="mb-4">
-                    <ProjectCard project={featured} index={0} featured />
+            <div className="grid gap-4 lg:gap-6">
+                <ProjectCase project={featured} featured />
+                <div className="grid gap-4 md:grid-cols-2 md:items-start lg:gap-6">
+                    {visibleRest.map((project) => (
+                        <ProjectCase key={project.slug} project={project} />
+                    ))}
                 </div>
-
-                {/* Remaining projects: 2-col grid */}
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <AnimatePresence initial={false}>
-                        {visibleRest.map((project, index) => (
-                            <motion.div
-                                key={project.slug}
-                                initial={{ opacity: 0, y: 24 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: 12 }}
-                                transition={{ duration: 0.45, delay: index * 0.06 }}
-                            >
-                                <ProjectCard project={project} index={index + 1} />
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                </div>
-
-                {/* Show more / show less */}
-                {hiddenCount > 0 && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        className="mt-8 flex justify-center"
-                    >
-                        <button
-                            onClick={() => {
-                                setShowAll((v) => !v)
-                                track('projects_toggle', { action: showAll ? 'collapse' : 'expand' })
-                            }}
-                            className="group inline-flex items-center gap-2 rounded-full border border-border/60 bg-background px-6 py-2.5 text-sm font-medium text-muted-foreground transition-all hover:border-primary/40 hover:text-primary"
-                        >
-                            {showAll ? (
-                                <>
-                                    Weniger anzeigen
-                                    <ChevronDown className="h-4 w-4 rotate-180 transition-transform duration-300" />
-                                </>
-                            ) : (
-                                <>
-                                    {hiddenCount} weitere Projekte
-                                    <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                                </>
-                            )}
-                        </button>
-                    </motion.div>
-                )}
             </div>
+
+            {hiddenCount > 0 && (
+                <div className="mt-8 flex justify-center">
+                    <button
+                        onClick={() => {
+                            setShowAll((v) => !v)
+                            track('projects_toggle', { action: showAll ? 'collapse' : 'expand' })
+                        }}
+                        aria-expanded={showAll}
+                        className="vitrine-plate inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                        {showAll ? t('projects.show_less') : t('projects.show_more', { count: hiddenCount })}
+                        <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} aria-hidden />
+                    </button>
+                </div>
+            )}
         </section>
     )
 }

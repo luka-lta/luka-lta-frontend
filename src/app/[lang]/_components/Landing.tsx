@@ -2,14 +2,13 @@
 
 import Header from "@/components/layout/Header";
 import Hero from "./Hero";
+import Services from "./Services";
+import Projects from "./Projects";
 import About from "./About";
 import Timeline from "./Timeline";
-import Marquee from "./Marquee";
-import ContactForm from "./ContactForm";
 import Skills from "./Skills";
-import Projects from "./Projects";
+import ContactForm from "./ContactForm";
 import Footer from "@/components/layout/Footer";
-import Services from "./Services";
 import type { Project } from "@/lib/projects/schema";
 
 interface LandingProps {
@@ -22,15 +21,13 @@ export default function Landing({ initialProjects }: LandingProps) {
             <Header/>
             <main>
                 <Hero/>
+                <Services/>
+                <Projects initialProjects={initialProjects}/>
                 <About/>
-                <Projects initialProjects={initialProjects} />
-                <Skills />
-                <Services />
                 <Timeline/>
-                <Marquee/>
+                <Skills/>
                 <ContactForm/>
             </main>
-
             <Footer/>
         </>
     )

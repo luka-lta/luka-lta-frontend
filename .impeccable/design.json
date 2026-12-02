@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:00:00Z",
+  "title": "Design System: Luka Dev Studio",
+  "extensions": {
+    "colorMeta": {
+      "electric-blue": { "role": "primary", "displayName": "Electric Blue", "canonical": "hsl(228 100% 62%)", "tonalRamp": ["oklch(22% 0.09 268)", "oklch(32% 0.14 268)", "oklch(42% 0.19 268)", "oklch(52% 0.23 268)", "oklch(58% 0.24 268)", "oklch(70% 0.16 268)", "oklch(83% 0.09 268)", "oklch(95% 0.03 268)"] },
+      "electric-blue-night": { "role": "primary", "displayName": "Electric Blue (dark theme)", "canonical": "hsl(228 100% 65%)" },
+      "primary-ink": { "role": "primary", "displayName": "Primary Ink", "canonical": "hsl(228 75% 48%)" },
+      "primary-ink-night": { "role": "primary", "displayName": "Primary Ink (dark theme)", "canonical": "hsl(228 100% 78%)" },
+      "cyber-teal": { "role": "secondary", "displayName": "Cyber Teal", "canonical": "hsl(168 100% 42%)", "tonalRamp": ["oklch(22% 0.04 172)", "oklch(34% 0.07 172)", "oklch(46% 0.10 172)", "oklch(60% 0.13 172)", "oklch(77% 0.15 172)", "oklch(85% 0.11 172)", "oklch(91% 0.07 172)", "oklch(96% 0.03 172)"] },
+      "cloud": { "role": "neutral", "displayName": "Cloud", "canonical": "hsl(240 5% 96%)" },
+      "midnight": { "role": "neutral", "displayName": "Midnight", "canonical": "hsl(240 4% 5%)", "tonalRamp": ["oklch(15% 0.004 286)", "oklch(25% 0.005 286)", "oklch(35% 0.006 286)", "oklch(48% 0.008 286)", "oklch(60% 0.008 286)", "oklch(72% 0.006 286)", "oklch(84% 0.004 286)", "oklch(96% 0.002 286)"] },
+      "midnight-card": { "role": "neutral", "displayName": "Midnight Card", "canonical": "hsl(240 4% 8%)" },
+      "paper-white": { "role": "neutral", "displayName": "Paper White", "canonical": "hsl(0 0% 97%)" },
+      "slate": { "role": "neutral", "displayName": "Slate", "canonical": "hsl(240 8% 45%)" },
+      "slate-night": { "role": "neutral", "displayName": "Slate (dark theme)", "canonical": "hsl(240 10% 66%)" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "hsl(240 5% 86%)" },
+      "hairline-night": { "role": "neutral", "displayName": "Hairline (dark theme)", "canonical": "hsl(240 4% 15%)" },
+      "case": { "role": "neutral", "displayName": "Case Frost", "canonical": "hsl(0 0% 100% / 0.55)" },
+      "case-strong": { "role": "neutral", "displayName": "Plate Frost", "canonical": "hsl(0 0% 100% / 0.78)" },
+      "case-edge": { "role": "neutral", "displayName": "Case Edge", "canonical": "hsl(228 40% 70% / 0.35)" },
+      "case-night": { "role": "neutral", "displayName": "Case Frost (dark theme)", "canonical": "hsl(230 60% 75% / 0.07)" },
+      "case-strong-night": { "role": "neutral", "displayName": "Plate Frost (dark theme)", "canonical": "hsl(230 30% 18% / 0.62)" },
+      "case-edge-night": { "role": "neutral", "displayName": "Case Edge (dark theme)", "canonical": "hsl(228 60% 85% / 0.14)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero offer only; emphasis line in Primary Ink." },
+      "headline": { "displayName": "Headline", "purpose": "Section headlines standing on the backdrop." },
+      "title": { "displayName": "Title", "purpose": "Service, project and timeline titles inside cases." },
+      "body": { "displayName": "Body", "purpose": "Leads and prose in Slate, 34rem to 60ch measure." },
+      "label": { "displayName": "Case Label", "purpose": "DM Mono for label terms and data values only." }
+    },
+    "shadows": [
+      { "name": "case-rest", "value": "inset 0 1px 0 hsl(var(--case-light)), 0 24px 48px -28px hsl(var(--case-shadow))", "purpose": "Every case: inner top highlight plus a soft neutral drop far below." },
+      { "name": "case-active", "value": "inset 0 1px 0 hsl(var(--case-light)), 0 28px 56px -24px hsl(var(--case-shadow))", "purpose": "Hovered or focus-within interactive case." },
+      { "name": "floating-plate", "value": "0 24px 48px -24px hsl(var(--case-shadow))", "purpose": "Scroll-to-top plate floating on the backdrop." },
+      { "name": "case-light", "value": "hsl(0 0% 100% / 0.9) light, hsl(228 100% 85% / 0.35) dark", "purpose": "Inner top highlight colour." },
+      { "name": "case-shadow", "value": "hsl(230 25% 25% / 0.16) light, hsl(240 30% 3% / 0.55) dark", "purpose": "Drop shadow colour." },
+      { "name": "case-glass", "value": "backdrop-filter: blur(18px) saturate(1.25)", "purpose": "The case frost; plates carry no blur." },
+      { "name": "backdrop-light-dark", "value": "radial-gradient(80rem 46rem at 75% -10%, hsl(232 70% 32%) 0%, hsl(234 66% 19% / 0.85) 38%, transparent 72%), radial-gradient(56rem 40rem at 5% 105%, hsl(228 100% 45% / 0.22), transparent 70%)", "purpose": "The single fixed backdrop light in dark theme (body::before)." },
+      { "name": "backdrop-light-light", "value": "radial-gradient(70rem 42rem at 78% -8%, hsl(228 100% 62% / 0.32), transparent 65%), radial-gradient(50rem 36rem at 8% 108%, hsl(228 100% 62% / 0.16), transparent 70%)", "purpose": "The single fixed backdrop wash in light theme (body::before)." }
+    ],
+    "motion": [
+      { "name": "ease-case", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Shared curve for the case-rise and the hover lift." },
+      { "name": "case-rise", "value": "900ms ease-case both; from opacity 0, translateY(16px)", "purpose": "Only load moment: first-viewport cases, second case delayed 140ms; off under reduced motion." },
+      { "name": "hover-lift", "value": "translateY(-4px) over 400ms ease-case; border 300ms ease-out; shadow 400ms ease-out", "purpose": "Interactive case on hover; lift only when motion is allowed, teal rim always." },
+      { "name": "state-fade", "value": "300ms ease-out", "purpose": "Colour and opacity changes: nav links, plates, logo squares, header frost." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Electric Blue pill for the one main action per area (Projekt besprechen, Senden).",
+      "html": "<button class=\"ds-btn-primary\">Projekt besprechen <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 28px; border: none; border-radius: 9999px; background: hsl(var(--primary, 228 100% 62%)); color: hsl(var(--primary-foreground, 0 0% 100%)); font-family: var(--font-sans, Sora, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms; } .ds-btn-primary:hover { background: hsl(var(--primary, 228 100% 62%) / 0.9); } .ds-btn-primary:focus-visible { outline: 2px solid hsl(var(--teal, 168 100% 42%)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Glass pill with a case-edge rim for the second action (Projekte ansehen).",
+      "html": "<button class=\"ds-btn-secondary\">Projekte ansehen</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border: 1px solid hsl(var(--case-edge, 228 40% 70% / 0.35)); border-radius: 9999px; background: transparent; color: hsl(var(--foreground, 240 4% 5%)); font-family: var(--font-sans, Sora, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms; } .ds-btn-secondary:hover { background: hsl(var(--case-strong, 0 0% 100% / 0.78)); } .ds-btn-secondary:focus-visible { outline: 2px solid hsl(var(--teal, 168 100% 42%)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Vitrine Case",
+      "kind": "card",
+      "refersTo": "case",
+      "description": "The interactive exhibit case: frost, lit top edge, teal rim and 4px lift on hover.",
+      "html": "<article class=\"ds-case\" tabindex=\"0\"><h3 class=\"ds-case-title\">Websites &amp; Landingpages</h3><p class=\"ds-case-body\">Schnelle, indexierbare Seiten, die Anfragen bringen.</p><dl class=\"ds-case-label\"><dt>Typ</dt><dd>Kundenprojekt</dd><dt>Jahr</dt><dd>2025</dd><dt>Stack</dt><dd>Next.js · TypeScript</dd></dl></article>",
+      "css": ".ds-case { position: relative; padding: 40px; border-radius: 20px; border: 1px solid hsl(var(--case-edge, 228 40% 70% / 0.35)); background-image: linear-gradient(hsl(var(--case, 0 0% 100% / 0.55)), hsl(var(--case, 0 0% 100% / 0.55))); backdrop-filter: blur(18px) saturate(1.25); box-shadow: inset 0 1px 0 hsl(var(--case-light, 0 0% 100% / 0.9)), 0 24px 48px -28px hsl(var(--case-shadow, 230 25% 25% / 0.16)); color: hsl(var(--foreground, 240 4% 5%)); font-family: var(--font-sans, Sora, sans-serif); transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease-out, box-shadow 400ms ease-out; } .ds-case::before { content: ''; position: absolute; inset-inline: 12%; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--primary, 228 100% 62%) / 0.9), transparent); transition: background 300ms ease-out; } .ds-case:hover, .ds-case:focus-within, .ds-case:focus-visible { border-color: hsl(var(--teal, 168 100% 42%) / 0.55); box-shadow: inset 0 1px 0 hsl(var(--case-light, 0 0% 100% / 0.9)), 0 28px 56px -24px hsl(var(--case-shadow, 230 25% 25% / 0.16)); outline: none; } .ds-case:hover::before, .ds-case:focus-within::before, .ds-case:focus-visible::before { background: linear-gradient(90deg, transparent, hsl(var(--teal, 168 100% 42%)), transparent); } @media (prefers-reduced-motion: no-preference) { .ds-case:hover { transform: translateY(-4px); } } .ds-case-title { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.025em; } .ds-case-body { margin: 12px 0 32px; max-width: 46ch; color: hsl(var(--muted-foreground, 240 8% 45%)); line-height: 1.625; } .ds-case-label { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; padding-top: 20px; border-top: 1px solid hsl(var(--case-edge, 228 40% 70% / 0.35)); font-family: var(--font-mono, 'DM Mono', monospace); font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; } .ds-case-label dt { color: hsl(var(--muted-foreground, 240 8% 45%)); } .ds-case-label dd { margin: 0; color: hsl(var(--foreground, 240 4% 5%)); }"
+    },
+    {
+      "name": "Icon Plate",
+      "kind": "button",
+      "refersTo": "plate",
+      "description": "Second frost level as a 36px round icon button (socials, theme, menu, repository).",
+      "html": "<a class=\"ds-plate\" href=\"#\" aria-label=\"GitHub\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4\"/><path d=\"M9 18c-4.51 2-5-2-7-2\"/></svg></a>",
+      "css": ".ds-plate { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9999px; border: 1px solid hsl(var(--case-edge, 228 40% 70% / 0.35)); background-image: linear-gradient(hsl(var(--case-strong, 0 0% 100% / 0.78)), hsl(var(--case-strong, 0 0% 100% / 0.78))); color: hsl(var(--muted-foreground, 240 8% 45%)); transition: color 150ms; } .ds-plate:hover { color: hsl(var(--foreground, 240 4% 5%)); } .ds-plate:focus-visible { outline: 2px solid hsl(var(--teal, 168 100% 42%)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Glass Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Plate-frost field, 12px radius; the rim turns teal on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">E-Mail</span><input class=\"ds-input\" type=\"email\" placeholder=\"max@firma.de\"></label>",
+      "css": ".ds-field { display: grid; gap: 8px; font-family: var(--font-sans, Sora, sans-serif); } .ds-field-label { font-size: 14px; font-weight: 500; line-height: 24px; color: hsl(var(--foreground, 240 4% 5%)); } .ds-input { height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid hsl(var(--case-edge, 228 40% 70% / 0.35)); background-image: linear-gradient(hsl(var(--case-strong, 0 0% 100% / 0.78)), hsl(var(--case-strong, 0 0% 100% / 0.78))); background-color: transparent; color: hsl(var(--foreground, 240 4% 5%)); font: inherit; font-size: 14px; caret-color: hsl(var(--primary, 228 100% 62%)); } .ds-input::placeholder { color: hsl(var(--muted-foreground, 240 8% 45%) / 0.8); } .ds-input:focus-visible { outline: none; border-color: hsl(var(--teal, 168 100% 42%)); }"
+    },
+    {
+      "name": "Header Bar",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Pill nav, frosted once scrolled; logo square tracks the active section.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><svg viewBox=\"0 0 120 120\" width=\"28\" height=\"28\" aria-hidden=\"true\"><rect width=\"120\" height=\"120\" rx=\"24\" fill=\"#0D0D0F\"/><rect x=\"16\" y=\"16\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#3D5CFF\" opacity=\"0.22\"/><rect x=\"64\" y=\"16\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#00D4AA\"/><rect x=\"16\" y=\"64\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#3D5CFF\" opacity=\"0.22\"/><rect x=\"64\" y=\"64\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#3D5CFF\" opacity=\"0.22\"/></svg>Luka Dev Studio</a><div class=\"ds-nav-links\"><a href=\"#\">Leistungen</a><a href=\"#\" aria-current=\"true\">Projekte</a><a href=\"#\">Über mich</a><a href=\"#\">Kontakt</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; border-radius: 9999px; border: 1px solid hsl(var(--case-edge, 228 40% 70% / 0.35)); background-image: linear-gradient(hsl(var(--case-strong, 0 0% 100% / 0.78)), hsl(var(--case-strong, 0 0% 100% / 0.78))); backdrop-filter: blur(18px) saturate(1.25); font-family: var(--font-sans, Sora, sans-serif); } .ds-nav-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: -0.025em; color: hsl(var(--foreground, 240 4% 5%)); text-decoration: none; } .ds-nav-links { display: flex; gap: 4px; } .ds-nav-links a { padding: 8px 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; color: hsl(var(--muted-foreground, 240 8% 45%)); text-decoration: none; transition: color 150ms; } .ds-nav-links a:hover, .ds-nav-links a[aria-current=true] { color: hsl(var(--foreground, 240 4% 5%)); } .ds-nav-links a:focus-visible { outline: 2px solid hsl(var(--teal, 168 100% 42%)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Live Status Line",
+      "kind": "chip",
+      "refersTo": "case-label",
+      "description": "Mono status with the teal live dot (availability, response time, continuing path).",
+      "html": "<p class=\"ds-status\"><span class=\"ds-status-dot\" aria-hidden=\"true\"></span>Verfügbar für Projekte · Antwort innerhalb eines Werktags</p>",
+      "css": ".ds-status { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-mono, 'DM Mono', monospace); font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: hsl(var(--muted-foreground, 240 8% 45%)); } .ds-status-dot { width: 8px; height: 8px; border-radius: 9999px; background: hsl(var(--teal, 168 100% 42%)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lit Vitrine",
+    "overview": "The site is a small gallery at dusk. One continuous light falls across the whole page from the top right, and everything on display (the offer, the person, each project, each service) sits in a frosted glass case with a lit top edge and a museum label in DM Mono. The visitor walks the exhibits in order: offer and person, services, projects, path, contact. Nothing floats free of a case except section headlines, which stand on the backdrop like gallery wall text.\n\nDensity is calm and generous: few cases per viewport, each one wide enough to hold real content, laid on an 11-column grid where the dominant exhibit takes 7 columns and its companion takes 4. Glass is restrained to exactly two frost levels so the material stays legible as a system instead of a texture. Colour comes from the brand: Electric Blue is the light, Midnight and Cloud are the room, Cyber Teal is the one lamp that switches on where the visitor is.\n\nThe build refuses the generic glassmorphism landing page: no centred glass hero over colour orbs, no row of equal icon cards, no gradient text.",
+    "keyCharacteristics": [
+      "One fixed backdrop light behind all glass; it does not scroll.",
+      "Two frost levels only: the case and the plate.",
+      "Lit top edge on every case, blue at rest, teal when active.",
+      "Museum labels in DM Mono with fixed terms (Name/Ort/Stack, Typ/Jahr/Stack).",
+      "7/4 split on an 11-column grid.",
+      "Teal only for the active case and live state.",
+      "Two motions: the case-rise on load and the hover lift."
+    ],
+    "rules": [
+      { "name": "The One Lamp Rule", "body": "Teal marks only the case the visitor is on (hover, focus-within), live state (availability, \"continuing\", success) and the focus ring. A teal fill, teal heading or teal decoration elsewhere is wrong.", "section": "colors" },
+      { "name": "The Single Light Rule", "body": "There is one backdrop light, fixed to the viewport: in dark theme a radial of blue (hsl(232 70% 32%) into hsl(234 66% 19%)) falling from 75%/-10% into Midnight, with a faint blue pool bottom left; in light theme a pale blue wash on Cloud from 78%/-8% plus a fainter pool bottom left. Do not add orbs, blobs or per-section gradients.", "section": "colors" },
+      { "name": "The Mono Is Data Rule", "body": "DM Mono is reserved for label terms and data. When a label's value is prose (the service bullets), the value is set in Sora 0.875rem with normal tracking while the term stays in Mono. Never set a sentence of marketing copy in Mono, and never uppercase or wide-track a label.", "section": "typography" },
+      { "name": "The Ink Emphasis Rule", "body": "Emphasis inside a display or headline is a second line or clause in Primary Ink, same weight and size. No gradient text, no italics, no highlight boxes.", "section": "typography" },
+      { "name": "The 7/4 Rule", "body": "When two exhibits share a row, the dominant one takes 7 of 11 columns and the companion 4. Equal halves are reserved for siblings of the same rank (secondary projects, form fields).", "section": "layout" },
+      { "name": "The Two Frosts Rule", "body": "There are exactly two glass levels: the case (--case, blurred) and the plate (--case-strong). Never invent a third opacity, never nest a case inside a case.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put every exhibit in a case with the lit top edge, and let section headlines stand on the backdrop.",
+      "Do split shared rows 7/4 on the 11-column grid.",
+      "Do label exhibits with the Mono case label and its fixed terms.",
+      "Do use the case-rise (900ms, cubic-bezier(0.16, 1, 0.3, 1), from 18px down, 8px blur, transparent) for cases in the first viewport only, staggering the second case by 140ms; it runs from first paint, without hydration.",
+      "Do use the hover lift (-4px, 400ms, same curve) with the teal rim for interactive cases, and keep both motions off under prefers-reduced-motion.",
+      "Do set headline emphasis in Primary Ink."
+    ],
+    "donts": [
+      "Don't put kickers or eyebrows above headings.",
+      "Don't number sections.",
+      "Don't build rows of equal icon cards.",
+      "Don't use gradient text, colour orbs or a second backdrop light.",
+      "Don't introduce a third frost level or nest cases.",
+      "Don't use teal outside the active case, live state and focus.",
+      "Don't set prose in DM Mono or uppercase and wide-track labels.",
+      "Don't add entrance choreography beyond the case-rise (no scroll-triggered fades, no staggered reveals)."
+    ]
+  }
+}

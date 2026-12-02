@@ -1,8 +1,9 @@
 "use client"
 
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Eye, Lock, Users, Mail, FileText} from "lucide-react"
 import {Separator} from "@/components/ui/separator"
+import { GlassCard } from "@/components/vitrine/GlassCard";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -10,13 +11,13 @@ import Footer from "@/components/layout/Footer";
 function Privacy() {
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen">
             <Header/>
             <div className="container mx-auto px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                     {/* Table of Contents */}
                     <div className="lg:col-span-1">
-                        <Card className="sticky top-8">
+                        <GlassCard className="sticky top-24">
                             <CardHeader>
                                 <CardTitle className="text-lg leading-7">Contents</CardTitle>
                             </CardHeader>
@@ -72,14 +73,14 @@ function Privacy() {
                                     </a>
                                 </nav>
                             </CardContent>
-                        </Card>
+                        </GlassCard>
                     </div>
 
                     {/* Main Content */}
                     <div className="lg:col-span-3 space-y-8">
                         {/* Overview */}
                         <section id="overview">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <Eye className="h-5 w-5 text-primary"/>
@@ -103,12 +104,12 @@ function Privacy() {
                                         Policy.
                                     </p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         {/* Information Collection */}
                         <section id="information-collection">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <FileText className="h-5 w-5 text-primary"/>
@@ -142,12 +143,12 @@ function Privacy() {
                                         </p>
                                     </div>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         {/* Information Use */}
                         <section id="information-use">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <Users className="h-5 w-5 text-primary"/>
@@ -174,12 +175,12 @@ function Privacy() {
                                         </div>
                                     </div>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         {/* Information Sharing */}
                         <section id="information-sharing">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <CardTitle>Information Sharing and Disclosure</CardTitle>
                                 </CardHeader>
@@ -207,12 +208,12 @@ function Privacy() {
                                         </li>
                                     </ul>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         {/* Data Security */}
                         <section id="data-security">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <Lock className="h-5 w-5 text-primary"/>
@@ -239,12 +240,12 @@ function Privacy() {
                                         cannot guarantee absolute security.
                                     </p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         {/* Cookies */}
                         <section id="cookies">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <CardTitle>Cookies and Tracking Technologies</CardTitle>
                                 </CardHeader>
@@ -273,12 +274,12 @@ function Privacy() {
                                         </div>
                                     </div>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         {/* User Rights */}
                         <section id="user-rights">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <CardTitle>Your Privacy Rights</CardTitle>
                                 </CardHeader>
@@ -310,12 +311,12 @@ function Privacy() {
                                     <p>To exercise these rights, please contact us using the information provided
                                         below.</p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         {/* Contact */}
                         <section id="contact">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <Mail className="h-5 w-5 text-primary"/>
@@ -351,7 +352,7 @@ function Privacy() {
                                         </p>
                                     </div>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
                     </div>
                 </div>

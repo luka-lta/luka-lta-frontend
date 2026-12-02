@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
     VITE_API_KEY: process.env.VITE_API_KEY ?? '',
     VITE_SCRIPT_URL: process.env.VITE_SCRIPT_URL ?? '',
     VITE_SITE_ID: process.env.VITE_SITE_ID ?? '',
+    // Nur in der Entwicklung wirksam: Dummy-Daten aus src/lib/dummy statt API-Aufrufen
+    VITE_USE_DUMMY_DATA: process.env.VITE_USE_DUMMY_DATA ?? '',
   },
 };
 
