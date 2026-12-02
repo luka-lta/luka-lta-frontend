@@ -78,11 +78,11 @@ landet er unter „Weitere Änderungen“.
   reicht sie per `env` in den Client durch — jeder dort gelistete Wert landet im Bundle.
 - `vercel.json` setzt nur `framework: nextjs`. `output: 'standalone'` ist für das Docker-Image
   (`docker/next/Dockerfile`, Node-Server auf Port 3000).
-- Analytics: `@trackspire/sdk` (Init in `src/app/[lang]/_components/Providers.tsx`, speichert eine Visitor-ID in
-  `localStorage`) und das Tracking-Script aus `VITE_SCRIPT_URL` (`analytics-script.tsx`). Google-Tag
-  ist entfernt. **Offene Baustelle**: Das Cookie-Consent in `src/components/blocks/cookie-consent`
-  wird derzeit nicht gerendert, beides lädt also ohne Einwilligung. Neues Tracking **immer** hinter
-  Consent.
+- Analytics: Trackspire-Embed-Script aus `VITE_SCRIPT_URL` (per `next/script` im Layout). Es zählt
+  Seitenaufrufe und Klicks auf `data-trackspire-event`/`data-trackspire-prop-*` und legt
+  `window.trackspire` an, das `track()` in `src/lib/analytics.ts` nutzt. Google-Tag ist entfernt.
+  **Offene Baustelle**: Das Cookie-Consent in `src/components/blocks/cookie-consent` wird derzeit nicht
+  gerendert, das Tracking lädt also ohne Einwilligung. Neues Tracking **immer** hinter Consent.
 - Fonts (Sora, DM Mono) kommen über `next/font` (`src/app/fonts.ts`), selbst gehostet — keine
   Anfrage an Google.
 

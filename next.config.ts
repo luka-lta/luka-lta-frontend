@@ -34,7 +34,6 @@ const nextConfig: NextConfig = {
     VITE_API_KEY: process.env.VITE_API_KEY ?? '',
     VITE_SCRIPT_URL: process.env.VITE_SCRIPT_URL ?? '',
     VITE_SITE_ID: process.env.VITE_SITE_ID ?? '',
-    VITE_TRACKSPIRE_HOST: process.env.VITE_TRACKSPIRE_HOST ?? '',
   },
 };
 
