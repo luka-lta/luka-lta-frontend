@@ -70,6 +70,7 @@ landet er unter „Weitere Änderungen“.
 - 404: `src/app/global-not-found.tsx` für URLs ohne Route (zweisprachig,
   `experimental.globalNotFound`), `src/app/[lang]/not-found.tsx` für `notFound()` aus Seiten
   (z.B. unbekannter Projekt-Slug; rendert mit Status 404, die UI erscheint aber erst im Client).
+- Dummy-Daten: Mit `VITE_USE_DUMMY_DATA=true` in `.env.development` kommen Projekte, Links, Klick-Weiterleitung und GitHub-Stats aus `src/lib/dummy/*.json` statt aus der API (keine Requests). Greift nur bei `NODE_ENV=development`, im Produktions-Build fällt der Zweig weg. Platzhalterbilder in `public/static/dummy/`. Die JSONs laufen durch dieselben Zod-Schemas — bei API-Änderungen mitziehen.
 - `src/lib/fetchWrapper.ts` — HTTP-Client, setzt `X-Api-Key`. **Bug-Falle**: prüft
   `response.status > 400`, ein echter 400 rutscht als Erfolg durch und scheitert erst am Zod-Parse.
 - `src/app/api/contact/route.ts` — Route Handler, versendet per nodemailer über SMTP. Läuft auch

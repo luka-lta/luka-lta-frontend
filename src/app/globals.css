@@ -97,6 +97,14 @@
     --ring: 228 100% 62%;
     --radius: 0.75rem;
     --teal: 168 100% 42%;
+    /* Vitrine: zwei Frost-Stufen, Kante, Lichtkante, Schatten */
+    --case: 0 0% 100% / 0.55;
+    --case-strong: 0 0% 100% / 0.78;
+    --case-edge: 228 40% 70% / 0.35;
+    --case-light: 0 0% 100% / 0.9;
+    --case-shadow: 230 25% 25% / 0.16;
+    /* Kontrast der dunklen Lichtfarbe auf hellem Grund: Electric Blue abgedunkelt */
+    --primary-ink: 228 75% 48%;
   }
 
   .dark {
@@ -113,7 +121,8 @@
     --secondary: 240 4% 13%;
     --secondary-foreground: 0 0% 97%;
     --muted: 240 4% 13%;
-    --muted-foreground: 240 8% 50%;
+    /* Slate, aufgehellt für Kontrast auf dunklem Glas */
+    --muted-foreground: 240 10% 66%;
     /* Cyber Teal */
     --accent: 168 100% 42%;
     --accent-foreground: 240 4% 5%;
@@ -123,6 +132,13 @@
     --input: 240 4% 15%;
     --ring: 228 100% 65%;
     --teal: 168 100% 42%;
+    /* Dünnes, leicht aufhellendes Glas: das Hintergrundlicht scheint durch */
+    --case: 230 60% 75% / 0.07;
+    --case-strong: 230 30% 18% / 0.62;
+    --case-edge: 228 60% 85% / 0.14;
+    --case-light: 228 100% 85% / 0.35;
+    --case-shadow: 240 30% 3% / 0.55;
+    --primary-ink: 228 100% 78%;
   }
 }
 
@@ -136,13 +152,129 @@
   }
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--teal)));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/*
+  Die Vitrine: ein durchgehender, beleuchteter Hintergrund hinter allem Glas.
+  Fest positioniert, damit das Licht beim Scrollen hinter den Vitrinen stehen bleibt.
+*/
+@layer base {
+  body {
+    background-color: hsl(var(--background));
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(70rem 42rem at 78% -8%, hsl(228 100% 62% / 0.32), transparent 65%),
+      radial-gradient(50rem 36rem at 8% 108%, hsl(228 100% 62% / 0.16), transparent 70%);
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(80rem 46rem at 75% -10%, hsl(232 70% 32%) 0%, hsl(234 66% 19% / 0.85) 38%, transparent 72%),
+      radial-gradient(56rem 40rem at 5% 105%, hsl(228 100% 45% / 0.22), transparent 70%);
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--teal));
+    outline-offset: 3px;
+  }
+
+  html {
+    scrollbar-color: hsl(var(--primary) / 0.45) transparent;
+    scrollbar-width: thin;
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--primary));
+  }
 }
 
-.section-badge {
-  @apply inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-muted-foreground;
+/* Vitrine: Glas mit beleuchteter Oberkante. Hintergrund als Bild, damit bg-* Utilities ihn nicht überschreiben. */
+@utility vitrine {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid hsl(var(--case-edge));
+  background-image: linear-gradient(hsl(var(--case)), hsl(var(--case)));
+  backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 hsl(var(--case-light)),
+    0 24px 48px -28px hsl(var(--case-shadow));
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 12%;
+    top: -1px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.9), transparent);
+    transition: background 300ms ease-out;
+  }
+}
+
+/* Zweite und letzte Frost-Stufe: Schilder, Eingabefelder, Elemente vor dem Glas */
+@utility vitrine-plate {
+  border: 1px solid hsl(var(--case-edge));
+  background-image: linear-gradient(hsl(var(--case-strong)), hsl(var(--case-strong)));
+}
+
+/* Aktive Vitrine: einzige Stelle, an der Teal leuchtet */
+@utility vitrine-interactive {
+  transition:
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease-out,
+    box-shadow 400ms ease-out;
+
+  &:hover,
+  &:focus-within {
+    border-color: hsl(var(--teal) / 0.55);
+    box-shadow:
+      inset 0 1px 0 hsl(var(--case-light)),
+      0 28px 56px -24px hsl(var(--case-shadow));
+  }
+
+  &:hover::before,
+  &:focus-within::before {
+    background: linear-gradient(90deg, transparent, hsl(var(--teal)), transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/* Museumsschild-Text: Mono für Daten, nicht als Kostüm */
+@utility case-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Einziger Auftritt beim Laden: Vitrinen blenden ein und steigen leicht auf. Läuft ab dem ersten Paint, ohne Hydration. */
+@keyframes case-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@utility animate-case-rise {
+  animation: case-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }

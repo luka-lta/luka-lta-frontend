@@ -1,8 +1,9 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Building2, Mail, Scale, AlertTriangle } from 'lucide-react';
+import { GlassCard } from "@/components/vitrine/GlassCard";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { useTranslation } from 'react-i18next';
@@ -11,13 +12,13 @@ function Impressum() {
     const { t } = useTranslation();
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen">
             <Header />
             <div className="container mx-auto px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                     {/* Table of Contents */}
                     <div className="lg:col-span-1">
-                        <Card className="sticky top-8">
+                        <GlassCard className="sticky top-24">
                             <CardHeader>
                                 <CardTitle className="text-lg leading-7">{t('impressum.toc_title')}</CardTitle>
                             </CardHeader>
@@ -42,13 +43,13 @@ function Impressum() {
                                     ))}
                                 </nav>
                             </CardContent>
-                        </Card>
+                        </GlassCard>
                     </div>
 
                     {/* Main Content */}
                     <div className="lg:col-span-3 space-y-8">
                         <section id="angaben">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <Building2 className="h-5 w-5 text-primary" />
@@ -61,11 +62,11 @@ function Impressum() {
                                     <p>{t('impressum.city')}</p>
                                     <p>{t('impressum.country')}</p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         <section id="kontakt">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <Mail className="h-5 w-5 text-primary" />
@@ -83,22 +84,22 @@ function Impressum() {
                                         </a>
                                     </p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         <section id="umsatzsteuer">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <CardTitle>{t('impressum.ust_title')}</CardTitle>
                                 </CardHeader>
                                 <CardContent className="text-sm text-muted-foreground">
                                     <p>{t('impressum.ust_text')}</p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         <section id="streitschlichtung">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <Scale className="h-5 w-5 text-primary" />
@@ -121,11 +122,11 @@ function Impressum() {
                                     <Separator />
                                     <p>{t('impressum.streit_note')}</p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         <section id="haftung-inhalte">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <div className="flex items-center space-x-2">
                                         <AlertTriangle className="h-5 w-5 text-primary" />
@@ -136,11 +137,11 @@ function Impressum() {
                                     <p>{t('impressum.haftung_inhalte_p1')}</p>
                                     <p>{t('impressum.haftung_inhalte_p2')}</p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         <section id="haftung-links">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <CardTitle>{t('impressum.haftung_links_title')}</CardTitle>
                                 </CardHeader>
@@ -148,11 +149,11 @@ function Impressum() {
                                     <p>{t('impressum.haftung_links_p1')}</p>
                                     <p>{t('impressum.haftung_links_p2')}</p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
 
                         <section id="urheberrecht">
-                            <Card>
+                            <GlassCard>
                                 <CardHeader>
                                     <CardTitle>{t('impressum.urheberrecht_title')}</CardTitle>
                                 </CardHeader>
@@ -160,7 +161,7 @@ function Impressum() {
                                     <p>{t('impressum.urheberrecht_p1')}</p>
                                     <p>{t('impressum.urheberrecht_p2')}</p>
                                 </CardContent>
-                            </Card>
+                            </GlassCard>
                         </section>
                     </div>
                 </div>

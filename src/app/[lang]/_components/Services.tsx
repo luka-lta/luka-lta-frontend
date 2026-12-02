@@ -1,92 +1,56 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Globe, Wrench, CheckCircle2, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
+import { CaseLabel } from "@/components/vitrine/CaseLabel"
 import { track } from "@/lib/analytics"
 
-const serviceIcons = {
-    websites: Globe,
-    maintenance: Wrench,
-} as const
-
-type ServiceKey = keyof typeof serviceIcons
+/** Hauptleistung bekommt die breite Vitrine, Wartung die schmale */
+const services = [
+    { key: 'websites', className: 'lg:col-span-7' },
+    { key: 'maintenance', className: 'lg:col-span-4' },
+] as const
 
 export default function Services() {
     const { t } = useTranslation()
 
-    const services: ServiceKey[] = ['websites', 'maintenance']
-
     return (
-        <section id="services" className="bg-background py-24 md:py-32">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
-                >
-                    <div>
-                        <p className="mb-5 font-mono text-xs text-muted-foreground/50">— 04</p>
-                        <h2 className="text-5xl font-black tracking-tight md:text-6xl">
-                            {t('services.headline')}
-                        </h2>
-                    </div>
-                    <p className="max-w-xs text-sm text-muted-foreground md:text-right">
-                        {t('services.subheadline')}
-                    </p>
-                </motion.div>
-
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                    {services.map((key, index) => {
-                        const Icon = serviceIcons[key]
-                        const bullets = t(`services.${key}.bullets`, { returnObjects: true }) as string[]
-
-                        return (
-                            <motion.div
-                                key={key}
-                                initial={{ opacity: 0, y: 24 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.15 }}
-                                whileHover={{ y: -4 }}
-                                className="group flex flex-col rounded-2xl border border-border/60 bg-card p-8 transition-colors hover:border-primary/50"
-                            >
-                                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-border/60 bg-background transition-colors group-hover:border-primary/40 group-hover:bg-primary/10">
-                                    <Icon className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-primary" />
-                                </div>
-
-                                <h3 className="mb-3 text-xl font-bold text-foreground">
-                                    {t(`services.${key}.title`)}
-                                </h3>
-                                <p className="mb-6 text-muted-foreground">
-                                    {t(`services.${key}.description`)}
-                                </p>
-
-                                <ul className="mb-8 flex-1 space-y-3">
-                                    {bullets.map((bullet) => (
-                                        <li key={bullet} className="flex items-start gap-3 text-sm text-muted-foreground">
-                                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                                            {bullet}
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <Button asChild className="mt-auto w-full gap-2 rounded-full">
-                                    <a
-                                        href="#contact"
-                                        onClick={() => track('service_cta_click', { service: key })}
-                                    >
-                                        {t('services.cta')}
-                                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                                    </a>
-                                </Button>
-                            </motion.div>
-                        )
-                    })}
+        <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+            <div className="mb-12 grid gap-6 lg:grid-cols-11 lg:items-end lg:gap-6">
+                <h2 className="text-balance text-4xl font-semibold tracking-[-0.03em] md:text-6xl lg:col-span-7">
+                    {t('services.headline')}
+                </h2>
+                <div className="flex flex-col items-start gap-5 lg:col-span-4">
+                    <p className="max-w-sm text-muted-foreground">{t('services.subheadline')}</p>
+                    <Button asChild className="gap-2 rounded-full px-6">
+                        <a href="#contact" onClick={() => track('service_cta_click', { service: 'section' })}>
+                            {t('services.cta')}
+                            <ArrowRight className="h-4 w-4" aria-hidden />
+                        </a>
+                    </Button>
                 </div>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-11 lg:items-start lg:gap-6">
+                {services.map(({ key, className }) => {
+                    const terms = t(`services.${key}.terms`, { returnObjects: true }) as string[]
+                    const bullets = t(`services.${key}.bullets`, { returnObjects: true }) as string[]
+
+                    return (
+                        <article key={key} className={`vitrine vitrine-interactive flex flex-col gap-8 p-7 sm:p-10 ${className}`}>
+                            <div>
+                                <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{t(`services.${key}.title`)}</h3>
+                                <p className="mt-3 max-w-[46ch] text-muted-foreground">{t(`services.${key}.description`)}</p>
+                            </div>
+                            <CaseLabel
+                                className="items-baseline border-t border-[hsl(var(--case-edge))] pt-5"
+                                hasProseValues
+                                fields={terms.map((term, index) => ({ term, value: bullets[index] }))}
+                            />
+                        </article>
+                    )
+                })}
             </div>
         </section>
     )

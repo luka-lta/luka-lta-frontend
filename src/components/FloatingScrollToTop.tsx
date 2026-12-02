@@ -1,31 +1,32 @@
 import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import { ArrowUp } from "lucide-react"
+import { useTranslation } from "react-i18next"
+
+/** Scrollweite in px, ab der der Button erscheint */
+const SHOW_AFTER_SCROLL = 500
 
 export default function FloatingScrollToTop() {
     const [visible, setVisible] = useState(false)
+    const { t } = useTranslation()
 
     useEffect(() => {
-        const onScroll = () => setVisible(window.scrollY > 500)
+        const onScroll = () => setVisible(window.scrollY > SHOW_AFTER_SCROLL)
         window.addEventListener("scroll", onScroll, { passive: true })
         return () => window.removeEventListener("scroll", onScroll)
     }, [])
 
     return (
-        <AnimatePresence>
-            {visible && (
-                <motion.button
-                    initial={{ opacity: 0, scale: 0.8, y: 16 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.8, y: 16 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    aria-label="Scroll to top"
-                    className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-border/60 bg-card text-muted-foreground shadow-lg transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-primary"
-                >
-                    <ArrowUp className="h-4 w-4" />
-                </motion.button>
-            )}
-        </AnimatePresence>
+        <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label={t('a11y.scroll_to_top')}
+            aria-hidden={!visible}
+            tabIndex={visible ? 0 : -1}
+            className={`vitrine-plate fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground shadow-[0_24px_48px_-24px_hsl(var(--case-shadow))] backdrop-blur-md transition-[opacity,transform,color,border-color] duration-300 ease-out hover:border-teal/60 hover:text-foreground ${
+                visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+            }`}
+        >
+            <ArrowUp className="h-4 w-4" aria-hidden />
+        </button>
     )
 }

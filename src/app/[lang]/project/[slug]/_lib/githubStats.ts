@@ -1,3 +1,5 @@
+import { isDummyDataEnabled, loadDummyGithubStats } from "@/lib/dummy/dummyData";
+
 export type RepoStatsResponse = {
     stargazers_count: number;
     forks_count: number;
@@ -9,6 +11,10 @@ export async function fetchStats(
     owner: string,
     repo: string
 ): Promise<RepoStatsResponse> {
+    if (isDummyDataEnabled) {
+        return await loadDummyGithubStats();
+    }
+
     const response = await fetch(
         `https://api.github.com/repos/${owner}/${repo}`,
         {

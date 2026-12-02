@@ -1,171 +1,141 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
+import Image from "next/image"
 import { ArrowRight, Mail } from "lucide-react"
 import { LuGithub, LuLinkedin } from "react-icons/lu"
 import { Button } from "@/components/ui/button"
+import { CaseLabel } from "@/components/vitrine/CaseLabel"
 import { useTranslation } from "react-i18next"
 
 const socials = [
     { icon: LuGithub, href: "https://github.com/luka-lta", label: "GitHub", platform: "github" },
     { icon: LuLinkedin, href: "https://www.linkedin.com/in/luka-liebenthal-aa047931b/", label: "LinkedIn", platform: "linkedin" },
-    { icon: Mail, href: "mailto:info@luka-lta.dev", label: "Email", platform: "email" },
+    { icon: Mail, href: "mailto:info@luka-lta.dev", label: "E-Mail", platform: "email" },
 ]
 
-const ease = [0.16, 1, 0.3, 1] as const
+/** Eigene Größe des Porträts in px (GitHub-Profilbild) */
+const PORTRAIT_SIZE = 460
+/** Darstellungsgröße des kompakten Porträts auf Mobil in px */
+const PORTRAIT_THUMB_SIZE = 44
 
 export default function Hero() {
     const { t } = useTranslation()
-    const reduced = useReducedMotion()
-
-    const fadeUp = (delay: number) => ({
-        initial: { opacity: 0, y: reduced ? 0 : 28 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.8, delay, ease },
-    })
 
     return (
-        <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-background pb-10 pt-28 lg:pt-36">
+        <section className="mx-auto w-full max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-24">
+            <div className="grid gap-4 lg:min-h-[min(calc(100svh-7rem),42rem)] lg:grid-cols-11 lg:gap-6">
 
-            {/* Subtle top-right corner accent — single, intentional */}
-            <div className="pointer-events-none absolute right-0 top-0 h-px w-64 bg-linear-to-l from-primary/40 to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 h-64 w-px bg-linear-to-b from-primary/40 to-transparent" />
-
-            {/* Film grain */}
-            <div
-                className="pointer-events-none absolute inset-0 opacity-[0.032]"
-                style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")`,
-                    backgroundSize: "180px",
-                }}
-            />
-
-            {/* Main content */}
-            <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8">
-
-                {/* Availability badge */}
-                <motion.div
-                    {...fadeUp(0)}
-                    className="mb-10 inline-flex items-center gap-2.5 rounded-full border border-border/60 bg-card/80 px-5 py-2 text-sm font-medium text-muted-foreground backdrop-blur-xs"
-                >
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[hsl(var(--teal))]" />
-                    {t('hero.available')}
-                </motion.div>
-
-                {/* Editorial name — left-aligned, huge */}
-                <div className="overflow-hidden">
-                    <motion.h1 className="select-none leading-[0.88] tracking-tighter">
-                        <motion.span
-                            initial={{ opacity: 0, y: reduced ? 0 : 70 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, delay: 0.1, ease }}
-                            className="block text-[clamp(3.5rem,11.5vw,10.5rem)] font-black text-foreground"
-                        >
-                            LUKA
-                        </motion.span>
-                        <motion.span
-                            initial={{ opacity: 0, y: reduced ? 0 : 70 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, delay: 0.22, ease }}
-                            className="block text-[clamp(3.5rem,11.5vw,10.5rem)] font-black gradient-text"
-                        >
-                            LIEBENTHAL
-                        </motion.span>
-                    </motion.h1>
-                </div>
-
-                {/* Animated amber divider */}
-                <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 1.1, delay: 0.48, ease }}
-                    style={{ transformOrigin: "left" }}
-                    className="my-8 h-px w-full bg-linear-to-r from-primary via-primary/40 to-transparent lg:my-10"
-                />
-
-                {/* Role + CTAs row */}
-                <motion.div
-                    {...fadeUp(0.65)}
-                    className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between"
-                >
-                    <div className="max-w-md">
-                        <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-primary">
-                            Full-Stack Developer · Dev Studio
-                        </p>
-                        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                {/* Hauptvitrine: Angebot und Kontakt */}
+                <div className="vitrine animate-case-rise flex flex-col justify-between gap-10 p-7 sm:p-10 lg:col-span-7 lg:px-10 lg:py-12">
+                    <div>
+                        {/* "Webanwendungen." bestimmt die Größe: rund 9,6em breit, größer passt es nicht in die Vitrine */}
+                        <h1 className="text-balance text-[min(8.4vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.035em] lg:text-[min(4.9vw,4.4rem)]">
+                            {t('hero.headline_1')}
+                            <br />
+                            {t('hero.headline_2')}
+                            <br />
+                            <span className="text-[hsl(var(--primary-ink))]">{t('hero.headline_3')}</span>
+                        </h1>
+                        <p className="mt-7 max-w-[34rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
                             {t('hero.description')}
                         </p>
+
+                        {/* Auf Mobil liegt die Porträtvitrine unter dem Falz: Person kompakt im Angebot zeigen */}
+                        <div className="mt-6 flex items-center gap-3 lg:hidden">
+                            <Image
+                                src="/static/luka-portrait.jpg"
+                                alt=""
+                                width={PORTRAIT_THUMB_SIZE}
+                                height={PORTRAIT_THUMB_SIZE}
+                                className="h-11 w-11 rounded-full object-cover"
+                            />
+                            <p className="case-label text-muted-foreground">
+                                <span className="text-foreground">Luka Liebenthal</span> · Hameln, DE
+                            </p>
+                        </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Button asChild size="lg" className="gap-2 rounded-full px-7 font-semibold">
-                            <a
-                                href="#contact"
-                                data-trackspire-event="cta_click"
-                                data-trackspire-prop-type="contact"
-                                data-trackspire-prop-source="hero"
+                    {/* Schild der Vitrine */}
+                    <div className="flex flex-col gap-4 border-t border-[hsl(var(--case-edge))] pt-6">
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button asChild size="lg" className="gap-2 rounded-full px-7 font-semibold">
+                                <a
+                                    href="#contact"
+                                    data-trackspire-event="cta_click"
+                                    data-trackspire-prop-type="contact"
+                                    data-trackspire-prop-source="hero"
+                                >
+                                    {t('services.cta')}
+                                    <ArrowRight className="h-4 w-4" aria-hidden />
+                                </a>
+                            </Button>
+                            <Button
+                                asChild
+                                size="lg"
+                                variant="ghost"
+                                className="rounded-full border border-[hsl(var(--case-edge))] px-6 font-semibold hover:bg-[hsl(var(--case-strong))]"
                             >
-                                {t('hero.cta_contact')}
-                                <ArrowRight className="h-4 w-4" />
-                            </a>
-                        </Button>
-                        <Button
-                            asChild
-                            size="lg"
-                            variant="outline"
-                            className="rounded-full px-7 font-semibold border-border/60 hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
-                        >
-                            <a
-                                href="#projects"
-                                data-trackspire-event="cta_click"
-                                data-trackspire-prop-type="projects"
-                                data-trackspire-prop-source="hero"
-                            >
-                                {t('hero.cta_projects')}
-                            </a>
-                        </Button>
-                    </div>
-                </motion.div>
-            </div>
-
-            {/* Bottom bar: socials + location + scroll */}
-            <motion.div
-                {...fadeUp(0.9)}
-                className="relative z-10 mx-auto mt-16 w-full max-w-7xl px-6 lg:px-8"
-            >
-                <div className="flex items-center justify-between gap-4 border-t border-border/40 pt-6">
-                    {/* Left: location */}
-                    <p className="font-mono text-xs text-muted-foreground/50">
-                        Hameln , DE
-                    </p>
-
-                    {/* Center: tagline */}
-                    <p className="hidden text-sm font-medium italic text-muted-foreground md:block">
-                        &quot;Your idea, shipped.&quot;
-                    </p>
-
-                    {/* Right: socials */}
-                    <div className="flex gap-2">
-                        {socials.map((social) => (
-                            <motion.a
-                                key={social.href}
-                                href={social.href}
-                                aria-label={social.label}
-                                target={social.href.startsWith("http") ? "_blank" : undefined}
-                                rel="noopener noreferrer"
-                                whileHover={{ y: -2 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="flex h-9 w-9 items-center justify-center rounded-full border border-border/50 text-muted-foreground/60 transition-colors hover:border-primary/50 hover:text-primary"
-                                data-trackspire-event="social_click"
-                                data-trackspire-prop-platform={social.platform}
-                                data-trackspire-prop-source="hero"
-                            >
-                                <social.icon className="h-3.5 w-3.5" />
-                            </motion.a>
-                        ))}
+                                <a
+                                    href="#projects"
+                                    data-trackspire-event="cta_click"
+                                    data-trackspire-prop-type="projects"
+                                    data-trackspire-prop-source="hero"
+                                >
+                                    {t('hero.cta_projects')}
+                                </a>
+                            </Button>
+                        </div>
+                        <p className="case-label flex items-center gap-2 text-muted-foreground">
+                            <span className="h-2 w-2 rounded-full bg-teal" aria-hidden />
+                            {t('hero.available')} · {t('hero.response')}
+                        </p>
                     </div>
                 </div>
-            </motion.div>
+
+                {/* Porträtvitrine */}
+                <div
+                    className="vitrine animate-case-rise flex flex-col gap-5 p-3 sm:p-4 lg:col-span-4"
+                    style={{ animationDelay: "140ms" }}
+                >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[16/10] lg:aspect-auto lg:flex-1">
+                        <Image
+                            src="/static/luka-portrait.jpg"
+                            alt={t('hero.portrait_alt')}
+                            width={PORTRAIT_SIZE}
+                            height={PORTRAIT_SIZE}
+                            priority
+                            sizes="(min-width: 1024px) 34vw, 100vw"
+                            className="h-full w-full object-cover"
+                        />
+                    </div>
+                    <div className="flex items-end justify-between gap-4 px-2 pb-2">
+                        <CaseLabel
+                            fields={[
+                                { term: t('hero.label_name'), value: "Luka Liebenthal" },
+                                { term: t('hero.label_location'), value: "Hameln, DE" },
+                                { term: t('hero.label_stack'), value: "PHP · TypeScript · Next.js" },
+                            ]}
+                        />
+                        <div className="flex flex-col gap-2">
+                            {socials.map((social) => (
+                                <a
+                                    key={social.href}
+                                    href={social.href}
+                                    aria-label={social.label}
+                                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                                    rel="noopener noreferrer"
+                                    className="vitrine-plate flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+                                    data-trackspire-event="social_click"
+                                    data-trackspire-prop-platform={social.platform}
+                                    data-trackspire-prop-source="hero"
+                                >
+                                    <social.icon className="h-4 w-4" aria-hidden />
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     )
 }

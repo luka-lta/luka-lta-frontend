@@ -11,23 +11,42 @@
   "hero": {
     "available": "Available for projects",
     "role": "Freelance Web Developer for Businesses",
-    "description": "I build modern, scalable web applications — from backend architecture to polished frontends. Let's bring your project to life.",
-    "cta_contact": "Get in Touch",
-    "cta_projects": "View Projects"
+    "description": "I build websites and web applications for businesses – from the PHP backend to the React interface. You talk to me directly.",
+    "cta_projects": "View Projects",
+    "headline_1": "Websites &",
+    "headline_2": "web applications.",
+    "headline_3": "Straight from the developer.",
+    "response": "Reply within one business day",
+    "portrait_alt": "Luka Liebenthal at dusk, seen from behind",
+    "label_name": "Name",
+    "label_location": "Location",
+    "label_stack": "Stack"
   },
   "about": {
     "badge": "About",
-    "headline_1": "Turning ideas",
-    "headline_2": "into reality",
+    "headline_1": "One point of contact",
+    "headline_2": "from server to button",
     "body": "I'm a full stack developer focused on web applications, backend architectures, and automation. With expertise in PHP, TypeScript, Docker, MySQL, and Elasticsearch, I design and develop scalable, high-performance solutions that power modern businesses.",
-    "stat_experience": "Years of Experience",
-    "stat_projects": "Projects Built",
-    "stat_technologies": "Technologies"
+    "principle_fullstack_title": "Full-stack",
+    "principle_fullstack_body": "Frontend to backend – React, TypeScript, PHP, databases. No handoffs.",
+    "principle_fast_title": "Ships fast",
+    "principle_fast_body": "From idea to deployed product, quickly and without cutting corners on quality.",
+    "principle_direct_title": "Direct line",
+    "principle_direct_body": "No agency in between. You talk to the developer building your product."
   },
   "projects": {
     "badge": "Projects",
     "headline": "Things I've built",
-    "view_details": "View project details"
+    "view_details": "View project details",
+    "count": "{{count}} projects – from client work to open source",
+    "show_less": "Show less",
+    "label_type": "Type",
+    "label_year": "Year",
+    "label_stack": "Stack",
+    "type_client": "Client project",
+    "type_own": "Own project",
+    "show_more_one": "{{count}} more project",
+    "show_more_other": "{{count}} more projects"
   },
   "skills": {
     "badge": "Skills",
@@ -42,7 +61,7 @@
   "services": {
     "badge": "Services",
     "headline": "What I offer",
-    "subheadline": "Professional web development solutions tailored to your business needs.",
+    "subheadline": "Professional web development solutions tailored to your business needs",
     "cta": "Discuss Your Project",
     "websites": {
       "title": "Websites & Landing Pages",
@@ -52,6 +71,12 @@
         "Mobile-first responsive layouts",
         "Fast load times & SEO-optimized",
         "CMS integration on request"
+      ],
+      "terms": [
+        "Design",
+        "Layout",
+        "Speed",
+        "Content"
       ]
     },
     "maintenance": {
@@ -62,13 +87,19 @@
         "Dependency and security updates",
         "Feature additions & iterations",
         "Priority response for critical issues"
+      ],
+      "terms": [
+        "Operations",
+        "Updates",
+        "Growth",
+        "Emergencies"
       ]
     }
   },
   "timeline": {
     "badge": "Journey",
     "headline": "The story of my growth",
-    "continuing": "And the journey continues…",
+    "continuing": "Today: freelancing as Luka Dev Studio",
     "events": {
       "graduated_school": {
         "title": "Graduated from Middle School",
@@ -86,12 +117,11 @@
   },
   "contact": {
     "badge": "Contact",
-    "headline_1": "Let's build something",
-    "headline_2": "exceptional together",
-    "subtext": "Tell me about your project and I'll get back to you within one business day.",
-    "response_badge": "Response within 24 hours",
+    "headline_1": "Tell me",
+    "headline_2": "about your project",
+    "subtext": "I'll get back to you within one business day",
     "questions_headline": "Ready to start your project?",
-    "questions_body": "I'll schedule a brief discovery call to understand your goals and timeline. Prefer email? Reach me at",
+    "questions_body": "I'll suggest a short intro call to clarify goals and timeline. Prefer email?",
     "label_name": "Full Name",
     "label_email": "Email",
     "label_phone": "Phone Number",
@@ -104,7 +134,7 @@
     "sending": "Sending…",
     "success": "Message sent! I'll be in touch soon.",
     "error": "Something went wrong. Please try again or email me directly.",
-    "privacy_text": "By submitting this form you agree to our",
+    "privacy_text": "Details on how your data is processed are in our",
     "privacy_link": "privacy policy",
     "validation": {
       "name_required": "Your name is required.",
@@ -114,14 +144,12 @@
     }
   },
   "footer": {
-    "tagline": "Luka Dev Studio — Freelance web development for startups and modern businesses.",
-    "newsletter_label": "Stay updated",
-    "newsletter_placeholder": "Enter your email",
-    "newsletter_aria": "Subscribe",
+    "tagline": "Luka Dev Studio — Freelance web development for startups and modern businesses",
     "legal": "Legal",
     "privacy": "Privacy",
     "impressum": "Legal Notice",
-    "copyright": "© 2026 Luka Dev Studio. All rights reserved."
+    "copyright": "© 2026 Luka Dev Studio. All rights reserved.",
+    "menu": "Pages"
   },
   "project_page": {
     "back": "Back to home",
@@ -197,5 +225,78 @@
     "text": "This page could not be loaded right now. Please try again in a moment.",
     "retry": "Try again",
     "back": "Go to landing page"
+  },
+  "a11y": {
+    "scroll_to_top": "Scroll to top"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: December 2026",
+    "toc_title": "Contents",
+    "sections": {
+      "controller": {
+        "title": "Controller",
+        "paragraphs": [
+          "The controller responsible for data processing on this website within the meaning of the General Data Protection Regulation (GDPR) is:"
+        ]
+      },
+      "hosting": {
+        "title": "Hosting and server log files",
+        "paragraphs": [
+          "This website is hosted by Vercel Inc. (USA). Whenever a page is requested, Vercel processes technically necessary data in server log files: IP address, date and time, requested address, referring page and browser and operating system information.",
+          "This processing is required to deliver the website securely and reliably. The legal basis is my legitimate interest in doing so (Art. 6(1)(f) GDPR). Processing in the USA is possible. More information in Vercel's privacy policy:"
+        ]
+      },
+      "contact": {
+        "title": "Contact form and email",
+        "paragraphs": [
+          "When you use the contact form, I process your name, your email address, optionally your phone number, and your message. This information is sent to me as an email via Hostinger's mail server. The same applies when you email me directly.",
+          "I use the data solely to answer your request. The legal basis is the initiation or performance of a contract (Art. 6(1)(b) GDPR) or my legitimate interest in answering requests (Art. 6(1)(f) GDPR). I delete the data once the request has been dealt with, unless statutory retention obligations apply."
+        ]
+      },
+      "analytics": {
+        "title": "Audience measurement (Trackspire)",
+        "paragraphs": [
+          "For audience measurement I use Trackspire, an analytics tool I operate myself. It records page views, the referring page, browser and device information and clicks on marked elements such as contact or project links. The data is not passed on to third parties.",
+          "I use the analysis to understand which content is read and to improve the website. The legal basis is my legitimate interest in doing so (Art. 6(1)(f) GDPR). You can object to this processing at any time."
+        ]
+      },
+      "redirect": {
+        "title": "Click statistics and IP geolocation (ipwho.is)",
+        "paragraphs": [
+          "When you open a link on my links page, I forward you to the destination via a redirect page (/redirect/…). Your browser then calls the service ipwho.is (operated by ipwhois.io) to determine your IP address and the associated country. For technical reasons, ipwho.is receives your IP address and common browser information.",
+          "For each click I then store: time, opened link, IP address, country code, user agent (browser, operating system, device type) and the referring page. I use this data solely to analyse how often and from where my links are opened.",
+          "The legal basis is my legitimate interest in measuring the reach of my links (Art. 6(1)(f) GDPR). The operator of ipwho.is does not state a company location and says it may process data on servers in different countries. Processing outside the EU is therefore possible. More information in the provider's privacy policy:"
+        ]
+      },
+      "github": {
+        "title": "GitHub statistics on project pages",
+        "paragraphs": [
+          "On pages of projects with a public repository, your browser loads the figures (stars, forks, open issues) directly from the API of GitHub Inc. (USA). GitHub receives your IP address and common browser information.",
+          "The legal basis is my legitimate interest in up-to-date project information (Art. 6(1)(f) GDPR). More information in GitHub's privacy statement:"
+        ]
+      },
+      "storage": {
+        "title": "Cookies and local storage",
+        "paragraphs": [
+          "This website only stores technically necessary entries in your browser: the cookie “i18n-lang” keeps your language choice for one year, and the “ui-theme” entry in local storage keeps your choice between light and dark design. Neither contains personal data, and neither is analysed.",
+          "The legal basis is Section 25(2) no. 2 TDDDG, as the entries are required for the presentation you requested. You can delete them in your browser at any time."
+        ]
+      },
+      "fonts": {
+        "title": "Fonts",
+        "paragraphs": [
+          "The fonts used (Sora, DM Mono) are served by this website itself. Loading the page does not connect to Google or any other font provider."
+        ]
+      },
+      "rights": {
+        "title": "Your rights",
+        "paragraphs": [
+          "You have the right of access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR) and data portability (Art. 20 GDPR). You can object to processing based on legitimate interest on grounds relating to your particular situation (Art. 21 GDPR).",
+          "You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the State Commissioner for Data Protection of Lower Saxony.",
+          "For any data protection request, an email to this address is enough:"
+        ]
+      }
+    }
   }
 }

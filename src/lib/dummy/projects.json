@@ -1,0 +1,165 @@
+{
+  "projects": [
+    {
+      "status": "active",
+      "isVisible": true,
+      "tags": [],
+      "liveLabel": null,
+      "demoUrl": null,
+      "documentationUrl": null,
+      "logo": null,
+      "createdAt": "2026-01-12 09:30:00",
+      "updatedAt": "2026-11-20 14:05:00",
+      "id": "dummy-bakery",
+      "name": "Bäckerei Sonnenkorn",
+      "slug": "baeckerei-sonnenkorn",
+      "shortDescription": "Webseite mit Vorbestellung für eine ausgedachte Landbäckerei, inklusive Filialfinder.",
+      "description": "Ausgedachtes Kundenprojekt: neue Webseite mit Online-Vorbestellung, Filialfinder und Pflege der Öffnungszeiten über ein kleines Backend. Dummy-Daten für die lokale Entwicklung.",
+      "category": "website",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "PHP",
+        "MySQL"
+      ],
+      "websiteUrl": "https://example.org",
+      "repositoryUrl": null,
+      "repositoryOwner": null,
+      "repositoryName": null,
+      "role": "Full Stack",
+      "year": 2026,
+      "isClientProject": true,
+      "sortOrder": 1,
+      "cover": {
+        "id": "dummy-bakery-cover",
+        "type": "cover",
+        "url": "/static/dummy/cover-bakery.png",
+        "alt": null,
+        "sortOrder": 0
+      },
+      "screenshots": [
+        {
+          "id": "dummy-bakery-shot-1",
+          "type": "screenshot",
+          "url": "/static/dummy/cover-bakery.png",
+          "alt": null,
+          "sortOrder": 0
+        },
+        {
+          "id": "dummy-bakery-shot-2",
+          "type": "screenshot",
+          "url": "/static/dummy/cover-dashboard.png",
+          "alt": null,
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "status": "active",
+      "isVisible": true,
+      "tags": [],
+      "liveLabel": null,
+      "demoUrl": null,
+      "documentationUrl": null,
+      "logo": null,
+      "createdAt": "2026-01-12 09:30:00",
+      "updatedAt": "2026-11-20 14:05:00",
+      "id": "dummy-dashboard",
+      "name": "Werkstatt-Dashboard",
+      "slug": "werkstatt-dashboard",
+      "shortDescription": "Ausgedachtes Auftrags-Dashboard für eine Kfz-Werkstatt.",
+      "description": "Ausgedachtes Kundenprojekt: Übersicht über offene Aufträge, Termine und Ersatzteile. Dummy-Daten für die lokale Entwicklung.",
+      "category": "webapp",
+      "techStack": [
+        "React",
+        "Vite",
+        "Slim Framework",
+        "Redis"
+      ],
+      "websiteUrl": null,
+      "repositoryUrl": null,
+      "repositoryOwner": null,
+      "repositoryName": null,
+      "role": "Full Stack",
+      "year": 2025,
+      "isClientProject": true,
+      "sortOrder": 2,
+      "cover": {
+        "id": "dummy-dashboard-cover",
+        "type": "cover",
+        "url": "/static/dummy/cover-dashboard.png",
+        "alt": null,
+        "sortOrder": 0
+      },
+      "screenshots": []
+    },
+    {
+      "status": "active",
+      "isVisible": true,
+      "tags": [],
+      "liveLabel": null,
+      "demoUrl": null,
+      "documentationUrl": null,
+      "logo": null,
+      "createdAt": "2026-01-12 09:30:00",
+      "updatedAt": "2026-11-20 14:05:00",
+      "id": "dummy-cli",
+      "name": "deploy-helper",
+      "slug": "deploy-helper",
+      "shortDescription": "Ausgedachtes Open-Source-Werkzeug für Docker-Deployments.",
+      "description": "Ausgedachtes eigenes Projekt mit öffentlichem Repository. Dummy-Daten für die lokale Entwicklung.",
+      "category": "tool",
+      "techStack": [
+        "Node.js",
+        "Docker"
+      ],
+      "websiteUrl": null,
+      "repositoryUrl": "https://github.com/example/deploy-helper",
+      "repositoryOwner": "example",
+      "repositoryName": "deploy-helper",
+      "role": "Maintainer",
+      "year": null,
+      "isClientProject": false,
+      "sortOrder": 3,
+      "cover": null,
+      "screenshots": []
+    },
+    {
+      "status": "active",
+      "isVisible": true,
+      "tags": [],
+      "liveLabel": null,
+      "demoUrl": null,
+      "documentationUrl": null,
+      "logo": null,
+      "createdAt": "2026-01-12 09:30:00",
+      "updatedAt": "2026-11-20 14:05:00",
+      "id": "dummy-physio",
+      "name": "Physio am Markt",
+      "slug": "physio-am-markt",
+      "shortDescription": "Ausgedachte Landingpage mit Terminanfrage für eine Physiotherapie-Praxis.",
+      "description": "Ausgedachtes Kundenprojekt. Dummy-Daten für die lokale Entwicklung.",
+      "category": "website",
+      "techStack": [
+        "Next.js",
+        "Tailwind CSS"
+      ],
+      "websiteUrl": "https://example.org",
+      "repositoryUrl": null,
+      "repositoryOwner": null,
+      "repositoryName": null,
+      "role": "Frontend",
+      "year": 2024,
+      "isClientProject": true,
+      "sortOrder": 4,
+      "cover": {
+        "id": "dummy-physio-cover",
+        "type": "cover",
+        "url": "/static/dummy/cover-physio.png",
+        "alt": null,
+        "sortOrder": 0
+      },
+      "screenshots": []
+    }
+  ]
+}

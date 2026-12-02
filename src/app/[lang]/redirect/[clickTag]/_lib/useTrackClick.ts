@@ -1,11 +1,17 @@
 import {useQuery} from "@tanstack/react-query";
 import {FetchWrapper} from "@/lib/fetchWrapper";
 import {trackResponse} from "./clickTrackResponseSchema";
+import {isDummyDataEnabled, loadDummyRedirectUrl} from "@/lib/dummy/dummyData";
 
 export function useTrackClick(clickTag: string) {
     const queryData = useQuery({
         queryKey: ['redirectUrl', clickTag],
         queryFn: async () => {
+            // Dummy-Modus: kein IP-Lookup, kein Tracking, nur die Weiterleitung
+            if (isDummyDataEnabled) {
+                return trackResponse.parse({redirectUrl: await loadDummyRedirectUrl()});
+            }
+
             let userIp = null;
             let market = null;
             try {

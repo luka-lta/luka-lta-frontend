@@ -1,0 +1,45 @@
+{
+  "links": [
+    {
+      "id": 1,
+      "displayname": "GitHub",
+      "description": "Code und Open Source",
+      "url": "https://github.com/example",
+      "createdOn": "2026-01-12 09:30:00",
+      "isActive": true,
+      "iconName": "FaGithub",
+      "displayOrder": 1
+    },
+    {
+      "id": 2,
+      "displayname": "LinkedIn",
+      "description": null,
+      "url": "https://www.linkedin.com",
+      "createdOn": "2026-01-12 09:30:00",
+      "isActive": true,
+      "iconName": "FaLinkedin",
+      "displayOrder": 2
+    },
+    {
+      "id": 3,
+      "displayname": "Webseite",
+      "description": "Portfolio und Kontakt",
+      "url": "https://example.org",
+      "createdOn": "2026-01-12 09:30:00",
+      "isActive": true,
+      "iconName": "FaGlobe",
+      "displayOrder": 3
+    },
+    {
+      "id": 4,
+      "displayname": "Inaktiver Link",
+      "description": "Darf nicht erscheinen",
+      "url": "https://example.org/inactive",
+      "createdOn": "2026-01-12 09:30:00",
+      "isActive": false,
+      "iconName": null,
+      "displayOrder": 4
+    }
+  ],
+  "totalPages": 1
+}
