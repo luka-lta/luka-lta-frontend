@@ -228,5 +228,13 @@
   },
   "a11y": {
     "scroll_to_top": "Scroll to top"
+  },
+  "privacy_ipwhois": {
+    "toc": "Click statistics (ipwho.is)",
+    "title": "Click Statistics and IP Geolocation (ipwho.is)",
+    "usage": "When you open a link on our links page, we forward you to the destination via a redirect page (/redirect/…). Your browser then calls the service ipwho.is (operated by ipwhois.io) to determine your IP address and the associated country. For technical reasons, ipwho.is receives your IP address and common browser information such as the browser type.",
+    "stored": "For each click we then store: time, opened link, IP address, country code, user agent (browser, operating system, device type) and the referring page. We use this data solely to analyse how often and from where our links are opened. It is not passed on to any other third parties.",
+    "legal_basis": "The legal basis is our legitimate interest in measuring the reach of our links (Art. 6(1)(f) GDPR). You can object to this processing at any time (Art. 21 GDPR) by sending an email to info@luka-lta.dev.",
+    "third_country": "The operator of ipwho.is does not state a company location and says it may process data on servers in different countries. Processing outside the EU is therefore possible. For more information, see the provider's privacy policy:"
   }
 }

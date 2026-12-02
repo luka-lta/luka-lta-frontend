@@ -1,7 +1,8 @@
 "use client"
 
 import {CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
-import {Eye, Lock, Users, Mail, FileText} from "lucide-react"
+import {Eye, Lock, Users, Mail, FileText, MousePointerClick} from "lucide-react"
+import {useTranslation} from "react-i18next"
 import {Separator} from "@/components/ui/separator"
 import { GlassCard } from "@/components/vitrine/GlassCard";
 import Header from "@/components/layout/Header";
@@ -9,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 
 
 function Privacy() {
+    const {t} = useTranslation()
 
     return (
         <div className="min-h-screen">
@@ -58,6 +60,12 @@ function Privacy() {
                                         className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
                                     >
                                         Cookies & Tracking
+                                    </a>
+                                    <a
+                                        href="#click-statistics"
+                                        className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+                                    >
+                                        {t('privacy_ipwhois.toc')}
                                     </a>
                                     <a
                                         href="#user-rights"
@@ -273,6 +281,34 @@ function Privacy() {
                                                 advertisements</p>
                                         </div>
                                     </div>
+                                </CardContent>
+                            </GlassCard>
+                        </section>
+
+                        {/* Click statistics via ipwho.is */}
+                        <section id="click-statistics">
+                            <GlassCard>
+                                <CardHeader>
+                                    <div className="flex items-center space-x-2">
+                                        <MousePointerClick className="h-5 w-5 text-primary"/>
+                                        <CardTitle>{t('privacy_ipwhois.title')}</CardTitle>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="space-y-4 text-sm text-muted-foreground">
+                                    <p>{t('privacy_ipwhois.usage')}</p>
+                                    <p>{t('privacy_ipwhois.stored')}</p>
+                                    <p>{t('privacy_ipwhois.legal_basis')}</p>
+                                    <p>
+                                        {t('privacy_ipwhois.third_country')}{' '}
+                                        <a
+                                            href="https://ipwhois.io/privacy"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-primary underline-offset-4 hover:underline"
+                                        >
+                                            ipwhois.io/privacy
+                                        </a>
+                                    </p>
                                 </CardContent>
                             </GlassCard>
                         </section>

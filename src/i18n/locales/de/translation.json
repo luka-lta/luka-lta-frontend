@@ -228,5 +228,13 @@
   },
   "a11y": {
     "scroll_to_top": "Nach oben scrollen"
+  },
+  "privacy_ipwhois": {
+    "toc": "Klick-Statistik (ipwho.is)",
+    "title": "Klick-Statistik und IP-Geolokalisierung (ipwho.is)",
+    "usage": "Wenn Sie einen Link auf unserer Linkseite aufrufen, leiten wir Sie über eine Weiterleitungsseite (/redirect/…) zum Ziel. Dabei ruft Ihr Browser den Dienst ipwho.is (betrieben von ipwhois.io) auf, um Ihre IP-Adresse und das zugehörige Land zu ermitteln. ipwho.is erhält dabei technisch bedingt Ihre IP-Adresse sowie übliche Browser-Angaben wie den Browsertyp.",
+    "stored": "Zu jedem Klick speichern wir anschließend: Zeitpunkt, aufgerufenen Link, IP-Adresse, Ländercode, User-Agent (Browser, Betriebssystem, Gerätetyp) und die verweisende Seite. Wir nutzen diese Daten ausschließlich, um auszuwerten, wie oft und woher unsere Links aufgerufen werden. Eine Weitergabe an Dritte findet darüber hinaus nicht statt.",
+    "legal_basis": "Rechtsgrundlage ist unser berechtigtes Interesse an der Reichweitenmessung unserer Links (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen (Art. 21 DSGVO), eine E-Mail an info@luka-lta.dev genügt.",
+    "third_country": "Der Betreiber von ipwho.is nennt keinen Firmensitz und gibt an, Daten auf Servern in verschiedenen Ländern zu verarbeiten. Eine Verarbeitung außerhalb der EU ist daher möglich. Weitere Informationen finden Sie in der Datenschutzerklärung des Anbieters:"
   }
 }
