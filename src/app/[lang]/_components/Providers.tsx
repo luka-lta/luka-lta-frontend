@@ -6,7 +6,6 @@ import { I18nextProvider } from 'react-i18next';
 import trackspire from '@trackspire/sdk';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import FloatingScrollToTop from '@/components/FloatingScrollToTop';
-import AnalyticsScript from '@/components/analytics-script';
 import { createI18n } from '@/i18n/i18n';
 import type { Locale } from '@/i18n/locale';
 
@@ -46,7 +45,6 @@ export default function Providers({ locale, children }: ProvidersProps) {
           {children}
         </QueryClientProvider>
       </ThemeProvider>
-      <AnalyticsScript />
     </I18nextProvider>
   );
 }

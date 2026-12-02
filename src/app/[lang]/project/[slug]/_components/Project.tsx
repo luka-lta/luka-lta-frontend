@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 import type { Project as ProjectData } from "@/lib/projects/schema"
 import { useLocalizedPath } from "@/i18n/useLocale"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
@@ -20,7 +20,6 @@ interface ProjectProps {
 }
 
 function Project({ project }: ProjectProps) {
-    const router = useRouter()
     const localizedPath = useLocalizedPath()
     const { t } = useTranslation()
 
@@ -54,11 +53,13 @@ function Project({ project }: ProjectProps) {
                     >
                         <Button
                             variant="ghost"
-                            onClick={() => router.push(localizedPath('/'))}
+                            asChild
                             className="gap-1.5 text-muted-foreground hover:text-foreground"
                         >
-                            <ArrowLeft className="h-4 w-4" />
-                            {t('project_page.back')}
+                            <Link href={localizedPath('/')}>
+                                <ArrowLeft className="h-4 w-4" />
+                                {t('project_page.back')}
+                            </Link>
                         </Button>
                     </motion.div>
 
