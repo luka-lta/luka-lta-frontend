@@ -229,12 +229,74 @@
   "a11y": {
     "scroll_to_top": "Nach oben scrollen"
   },
-  "privacy_ipwhois": {
-    "toc": "Klick-Statistik (ipwho.is)",
-    "title": "Klick-Statistik und IP-Geolokalisierung (ipwho.is)",
-    "usage": "Wenn Sie einen Link auf unserer Linkseite aufrufen, leiten wir Sie über eine Weiterleitungsseite (/redirect/…) zum Ziel. Dabei ruft Ihr Browser den Dienst ipwho.is (betrieben von ipwhois.io) auf, um Ihre IP-Adresse und das zugehörige Land zu ermitteln. ipwho.is erhält dabei technisch bedingt Ihre IP-Adresse sowie übliche Browser-Angaben wie den Browsertyp.",
-    "stored": "Zu jedem Klick speichern wir anschließend: Zeitpunkt, aufgerufenen Link, IP-Adresse, Ländercode, User-Agent (Browser, Betriebssystem, Gerätetyp) und die verweisende Seite. Wir nutzen diese Daten ausschließlich, um auszuwerten, wie oft und woher unsere Links aufgerufen werden. Eine Weitergabe an Dritte findet darüber hinaus nicht statt.",
-    "legal_basis": "Rechtsgrundlage ist unser berechtigtes Interesse an der Reichweitenmessung unserer Links (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen (Art. 21 DSGVO), eine E-Mail an info@luka-lta.dev genügt.",
-    "third_country": "Der Betreiber von ipwho.is nennt keinen Firmensitz und gibt an, Daten auf Servern in verschiedenen Ländern zu verarbeiten. Eine Verarbeitung außerhalb der EU ist daher möglich. Weitere Informationen finden Sie in der Datenschutzerklärung des Anbieters:"
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "updated": "Stand: Dezember 2026",
+    "toc_title": "Inhalt",
+    "sections": {
+      "controller": {
+        "title": "Verantwortlicher",
+        "paragraphs": [
+          "Verantwortlich für die Datenverarbeitung auf dieser Webseite im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:"
+        ]
+      },
+      "hosting": {
+        "title": "Hosting und Server-Logfiles",
+        "paragraphs": [
+          "Diese Webseite wird bei Vercel Inc. (USA) gehostet. Beim Aufruf jeder Seite verarbeitet Vercel technisch notwendige Daten in Server-Logfiles: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, verweisende Seite sowie Browser- und Betriebssystemangaben.",
+          "Die Verarbeitung ist erforderlich, um die Webseite sicher und stabil auszuliefern. Rechtsgrundlage ist mein berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO). Eine Verarbeitung in den USA ist dabei möglich. Weitere Informationen in der Datenschutzerklärung von Vercel:"
+        ]
+      },
+      "contact": {
+        "title": "Kontaktformular und E-Mail",
+        "paragraphs": [
+          "Wenn Sie das Kontaktformular nutzen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, optional Ihre Telefonnummer und Ihre Nachricht. Die Angaben werden als E-Mail über den Mailserver von Hostinger an mich gesendet. Dasselbe gilt, wenn Sie mir direkt eine E-Mail schreiben.",
+          "Ich nutze die Daten ausschließlich, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist die Anbahnung oder Durchführung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO) bzw. mein berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Ich lösche die Daten, sobald die Anfrage erledigt ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
+        ]
+      },
+      "analytics": {
+        "title": "Reichweitenmessung (Trackspire)",
+        "paragraphs": [
+          "Zur Reichweitenmessung nutze ich Trackspire, ein von mir selbst betriebenes Analyse-Werkzeug. Es erfasst Seitenaufrufe, die verweisende Seite, Browser- und Geräteangaben sowie Klicks auf gekennzeichnete Elemente wie Kontakt- oder Projekt-Links. Die Daten werden nicht an Dritte weitergegeben.",
+          "Ich nutze die Auswertung, um zu verstehen, welche Inhalte gelesen werden, und die Webseite zu verbessern. Rechtsgrundlage ist mein berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen."
+        ]
+      },
+      "redirect": {
+        "title": "Klick-Statistik und IP-Geolokalisierung (ipwho.is)",
+        "paragraphs": [
+          "Wenn Sie einen Link auf meiner Linkseite aufrufen, leite ich Sie über eine Weiterleitungsseite (/redirect/…) zum Ziel. Dabei ruft Ihr Browser den Dienst ipwho.is (betrieben von ipwhois.io) auf, um Ihre IP-Adresse und das zugehörige Land zu ermitteln. ipwho.is erhält dabei technisch bedingt Ihre IP-Adresse sowie übliche Browser-Angaben.",
+          "Zu jedem Klick speichere ich anschließend: Zeitpunkt, aufgerufenen Link, IP-Adresse, Ländercode, User-Agent (Browser, Betriebssystem, Gerätetyp) und die verweisende Seite. Ich nutze diese Daten ausschließlich, um auszuwerten, wie oft und woher meine Links aufgerufen werden.",
+          "Rechtsgrundlage ist mein berechtigtes Interesse an der Reichweitenmessung meiner Links (Art. 6 Abs. 1 lit. f DSGVO). Der Betreiber von ipwho.is nennt keinen Firmensitz und gibt an, Daten auf Servern in verschiedenen Ländern zu verarbeiten. Eine Verarbeitung außerhalb der EU ist daher möglich. Weitere Informationen in der Datenschutzerklärung des Anbieters:"
+        ]
+      },
+      "github": {
+        "title": "GitHub-Statistiken auf Projektseiten",
+        "paragraphs": [
+          "Auf Seiten von Projekten mit öffentlichem Repository lädt Ihr Browser die Kennzahlen (Sterne, Forks, offene Issues) direkt von der Schnittstelle von GitHub Inc. (USA). Dabei erhält GitHub Ihre IP-Adresse und übliche Browser-Angaben.",
+          "Rechtsgrundlage ist mein berechtigtes Interesse an aktuellen Projektangaben (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen in der Datenschutzerklärung von GitHub:"
+        ]
+      },
+      "storage": {
+        "title": "Cookies und lokaler Speicher",
+        "paragraphs": [
+          "Diese Webseite setzt nur technisch notwendige Einträge in Ihrem Browser: das Cookie „i18n-lang“ speichert Ihre Sprachwahl für ein Jahr, der Eintrag „ui-theme“ im lokalen Speicher Ihre Wahl zwischen hellem und dunklem Design. Beide enthalten keine personenbezogenen Daten und werden nicht ausgewertet.",
+          "Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da die Einträge für die von Ihnen gewünschte Darstellung erforderlich sind. Sie können sie jederzeit in Ihrem Browser löschen."
+        ]
+      },
+      "fonts": {
+        "title": "Schriftarten",
+        "paragraphs": [
+          "Die verwendeten Schriftarten (Sora, DM Mono) werden von dieser Webseite selbst ausgeliefert. Beim Laden der Seite findet keine Verbindung zu Google oder anderen Schriftanbietern statt."
+        ]
+      },
+      "rights": {
+        "title": "Ihre Rechte",
+        "paragraphs": [
+          "Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO). Verarbeitungen auf Grundlage eines berechtigten Interesses können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen (Art. 21 DSGVO).",
+          "Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen.",
+          "Für alle Anliegen zum Datenschutz genügt eine E-Mail an:"
+        ]
+      }
+    }
   }
 }

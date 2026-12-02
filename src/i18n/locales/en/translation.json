@@ -229,12 +229,74 @@
   "a11y": {
     "scroll_to_top": "Scroll to top"
   },
-  "privacy_ipwhois": {
-    "toc": "Click statistics (ipwho.is)",
-    "title": "Click Statistics and IP Geolocation (ipwho.is)",
-    "usage": "When you open a link on our links page, we forward you to the destination via a redirect page (/redirect/…). Your browser then calls the service ipwho.is (operated by ipwhois.io) to determine your IP address and the associated country. For technical reasons, ipwho.is receives your IP address and common browser information such as the browser type.",
-    "stored": "For each click we then store: time, opened link, IP address, country code, user agent (browser, operating system, device type) and the referring page. We use this data solely to analyse how often and from where our links are opened. It is not passed on to any other third parties.",
-    "legal_basis": "The legal basis is our legitimate interest in measuring the reach of our links (Art. 6(1)(f) GDPR). You can object to this processing at any time (Art. 21 GDPR) by sending an email to info@luka-lta.dev.",
-    "third_country": "The operator of ipwho.is does not state a company location and says it may process data on servers in different countries. Processing outside the EU is therefore possible. For more information, see the provider's privacy policy:"
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: December 2026",
+    "toc_title": "Contents",
+    "sections": {
+      "controller": {
+        "title": "Controller",
+        "paragraphs": [
+          "The controller responsible for data processing on this website within the meaning of the General Data Protection Regulation (GDPR) is:"
+        ]
+      },
+      "hosting": {
+        "title": "Hosting and server log files",
+        "paragraphs": [
+          "This website is hosted by Vercel Inc. (USA). Whenever a page is requested, Vercel processes technically necessary data in server log files: IP address, date and time, requested address, referring page and browser and operating system information.",
+          "This processing is required to deliver the website securely and reliably. The legal basis is my legitimate interest in doing so (Art. 6(1)(f) GDPR). Processing in the USA is possible. More information in Vercel's privacy policy:"
+        ]
+      },
+      "contact": {
+        "title": "Contact form and email",
+        "paragraphs": [
+          "When you use the contact form, I process your name, your email address, optionally your phone number, and your message. This information is sent to me as an email via Hostinger's mail server. The same applies when you email me directly.",
+          "I use the data solely to answer your request. The legal basis is the initiation or performance of a contract (Art. 6(1)(b) GDPR) or my legitimate interest in answering requests (Art. 6(1)(f) GDPR). I delete the data once the request has been dealt with, unless statutory retention obligations apply."
+        ]
+      },
+      "analytics": {
+        "title": "Audience measurement (Trackspire)",
+        "paragraphs": [
+          "For audience measurement I use Trackspire, an analytics tool I operate myself. It records page views, the referring page, browser and device information and clicks on marked elements such as contact or project links. The data is not passed on to third parties.",
+          "I use the analysis to understand which content is read and to improve the website. The legal basis is my legitimate interest in doing so (Art. 6(1)(f) GDPR). You can object to this processing at any time."
+        ]
+      },
+      "redirect": {
+        "title": "Click statistics and IP geolocation (ipwho.is)",
+        "paragraphs": [
+          "When you open a link on my links page, I forward you to the destination via a redirect page (/redirect/…). Your browser then calls the service ipwho.is (operated by ipwhois.io) to determine your IP address and the associated country. For technical reasons, ipwho.is receives your IP address and common browser information.",
+          "For each click I then store: time, opened link, IP address, country code, user agent (browser, operating system, device type) and the referring page. I use this data solely to analyse how often and from where my links are opened.",
+          "The legal basis is my legitimate interest in measuring the reach of my links (Art. 6(1)(f) GDPR). The operator of ipwho.is does not state a company location and says it may process data on servers in different countries. Processing outside the EU is therefore possible. More information in the provider's privacy policy:"
+        ]
+      },
+      "github": {
+        "title": "GitHub statistics on project pages",
+        "paragraphs": [
+          "On pages of projects with a public repository, your browser loads the figures (stars, forks, open issues) directly from the API of GitHub Inc. (USA). GitHub receives your IP address and common browser information.",
+          "The legal basis is my legitimate interest in up-to-date project information (Art. 6(1)(f) GDPR). More information in GitHub's privacy statement:"
+        ]
+      },
+      "storage": {
+        "title": "Cookies and local storage",
+        "paragraphs": [
+          "This website only stores technically necessary entries in your browser: the cookie “i18n-lang” keeps your language choice for one year, and the “ui-theme” entry in local storage keeps your choice between light and dark design. Neither contains personal data, and neither is analysed.",
+          "The legal basis is Section 25(2) no. 2 TDDDG, as the entries are required for the presentation you requested. You can delete them in your browser at any time."
+        ]
+      },
+      "fonts": {
+        "title": "Fonts",
+        "paragraphs": [
+          "The fonts used (Sora, DM Mono) are served by this website itself. Loading the page does not connect to Google or any other font provider."
+        ]
+      },
+      "rights": {
+        "title": "Your rights",
+        "paragraphs": [
+          "You have the right of access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR) and data portability (Art. 20 GDPR). You can object to processing based on legitimate interest on grounds relating to your particular situation (Art. 21 GDPR).",
+          "You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the State Commissioner for Data Protection of Lower Saxony.",
+          "For any data protection request, an email to this address is enough:"
+        ]
+      }
+    }
   }
 }
