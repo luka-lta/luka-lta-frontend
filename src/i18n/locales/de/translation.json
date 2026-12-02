@@ -191,5 +191,11 @@
     "error": "Ein Fehler ist aufgetreten",
     "seconds": "Sekunden",
     "description": "Du wirst gleich weitergeleitet"
+  },
+  "error_page": {
+    "title": "Etwas ist schiefgelaufen",
+    "text": "Die Seite konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.",
+    "retry": "Erneut versuchen",
+    "back": "Zur Startseite"
   }
 }
