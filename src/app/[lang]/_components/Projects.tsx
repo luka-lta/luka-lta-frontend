@@ -4,7 +4,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { LuGithub } from "react-icons/lu"
 import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { useLocalizedPath } from "@/i18n/useLocale"
 import { useProjects } from "@/lib/projects/useProjects"
 import type { Project } from "@/lib/projects/schema"
@@ -20,7 +20,6 @@ interface CardProps {
 }
 
 function ProjectCard({ project, index, featured = false }: CardProps) {
-    const router = useRouter()
     const localizedPath = useLocalizedPath()
     const projectPath = localizedPath(`/project/${project.slug}`)
     const { t } = useTranslation()
@@ -38,17 +37,9 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.07 }}
             whileHover={{ y: -5 }}
-            className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-border/60 bg-background transition-all duration-300 hover:border-primary/30 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.2)] ${
+            className={`group relative overflow-hidden rounded-2xl border border-border/60 bg-background transition-all duration-300 hover:border-primary/30 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.2)] ${
                 featured ? 'md:grid md:grid-cols-2' : ''
             }`}
-            onClick={() => {
-                track('project_click', { id: project.slug, title: project.name, featured })
-                router.push(projectPath)
-            }}
-            role="button"
-            tabIndex={0}
-            aria-label={`${t('projects.view_details')} — ${project.name}`}
-            onKeyDown={(e) => e.key === "Enter" && router.push(projectPath)}
         >
             {/* Screenshot */}
             <div className={`relative overflow-hidden bg-secondary ${featured ? 'aspect-16/10 md:aspect-auto' : 'aspect-16/10'}`}>
@@ -86,7 +77,16 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
 
                 <div>
                     <h3 className={`mb-2 font-black tracking-tight text-foreground transition-colors group-hover:text-primary ${featured ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
-                        {project.name}
+                        {/* Gestreckter Link: das ::after deckt die ganze Karte ab, so bleibt sie ein echter,
+                            crawlbarer Link, ohne den GitHub-Link darin zu verschachteln */}
+                        <Link
+                            href={projectPath}
+                            aria-label={`${t('projects.view_details')} — ${project.name}`}
+                            onClick={() => track('project_click', { id: project.slug, title: project.name, featured })}
+                            className="rounded-2xl after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-primary"
+                        >
+                            {project.name}
+                        </Link>
                     </h3>
                     {project.shortDescription && (
                         <p className={`mb-5 leading-relaxed text-muted-foreground ${featured ? 'text-base' : 'line-clamp-2 text-sm'}`}>
@@ -111,20 +111,19 @@ function ProjectCard({ project, index, featured = false }: CardProps) {
             </div>
 
             {/* Hover actions */}
-            <div className="absolute right-4 top-4 flex gap-2 opacity-0 transition-all duration-200 group-hover:opacity-100">
+            <div className="pointer-events-none absolute right-4 top-4 z-10 flex gap-2 opacity-0 transition-all duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
                 {project.repositoryUrl && (
                     <a
                         href={project.repositoryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
                         aria-label={`${project.name} GitHub`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground backdrop-blur-xs transition-colors hover:text-primary"
+                        className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground backdrop-blur-xs transition-colors hover:text-primary"
                     >
                         <LuGithub className="h-3.5 w-3.5" />
                     </a>
                 )}
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <div aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
                     <ArrowUpRight className="h-3.5 w-3.5" />
                 </div>
             </div>

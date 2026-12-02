@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Script from 'next/script';
 import { dmMono, sora } from '@/app/fonts';
 import Providers from './_components/Providers';
 import { themeInitScript } from '@/components/theme/themeScript';
@@ -91,6 +92,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
         <Providers locale={locale}>{children}</Providers>
+        {process.env.VITE_SCRIPT_URL && (
+          // Trackspire-Embed-Script: zählt Seitenaufrufe, Klicks auf data-trackspire-* und legt window.trackspire an
+          <Script src={process.env.VITE_SCRIPT_URL} data-site-id={process.env.VITE_SITE_ID} strategy="afterInteractive" />
+        )}
       </body>
     </html>
   );
