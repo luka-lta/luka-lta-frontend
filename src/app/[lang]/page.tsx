@@ -4,7 +4,7 @@ import Landing from './_components/Landing';
 import { fetchProjects } from '@/lib/projects/api';
 import type { Project } from '@/lib/projects/schema';
 import { createI18n } from '@/i18n/i18n';
-import { parseLocale } from '@/i18n/locale';
+import { parseLocale, type Locale } from '@/i18n/locale';
 import { buildPageMetadata, SITE_NAME } from '@/lib/metadata';
 
 /** Projektliste wird höchstens stündlich neu von der API geholt (ISR) */
@@ -25,16 +25,17 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
 }
 
 /** Ohne erreichbare API (z.B. im CI-Build) lädt der Client die Projekte selbst nach */
-async function loadInitialProjects(): Promise<Project[] | undefined> {
+async function loadInitialProjects(locale: Locale): Promise<Project[] | undefined> {
   try {
-    return await fetchProjects();
+    return await fetchProjects(locale);
   } catch {
     return undefined;
   }
 }
 
 export default async function LandingPage({ params }: PageProps<'/[lang]'>) {
-  if (parseLocale((await params).lang) === null) notFound();
+  const locale = parseLocale((await params).lang);
+  if (locale === null) notFound();
 
-  return <Landing initialProjects={await loadInitialProjects()} />;
+  return <Landing initialProjects={await loadInitialProjects(locale)} />;
 }

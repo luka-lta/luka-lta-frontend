@@ -161,7 +161,10 @@
     "live_demo": "Live Demo",
     "stats_stars": "Stars",
     "stats_forks": "Forks",
-    "stats_issues": "Issues"
+    "stats_issues": "Issues",
+    "previous": "Previous project",
+    "next": "Next project",
+    "more_projects": "More projects"
   },
   "impressum": {
     "toc_title": "Contents",

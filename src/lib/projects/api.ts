@@ -1,5 +1,6 @@
 import { projectListSchema, projectResultSchema, type Project } from "@/lib/projects/schema";
 import { isDummyDataEnabled, loadDummyProjects } from "@/lib/dummy/dummyData";
+import { defaultLocale, type Locale } from "@/i18n/locale";
 
 const API_URL = process.env.VITE_API_URL ?? "";
 
@@ -11,12 +12,13 @@ function projectsUrl(path: string): string {
     return `${API_URL}${path}`;
 }
 
-export async function fetchProjects(): Promise<Project[]> {
+/** Ohne englische Fassung liefert die API für `en` die deutschen Texte */
+export async function fetchProjects(locale: Locale = defaultLocale): Promise<Project[]> {
     if (isDummyDataEnabled) {
-        return projectListSchema.parse(await loadDummyProjects()).projects;
+        return projectListSchema.parse(await loadDummyProjects(locale)).projects;
     }
 
-    const response = await fetch(projectsUrl("/projects"));
+    const response = await fetch(projectsUrl(`/projects?lang=${locale}`));
 
     if (!response.ok) {
         throw new Error(`Projects API error: ${response.status} ${response.statusText}`);
@@ -27,13 +29,13 @@ export async function fetchProjects(): Promise<Project[]> {
     return projectListSchema.parse(body.data).projects;
 }
 
-export async function fetchProject(slug: string): Promise<Project | null> {
+export async function fetchProject(slug: string, locale: Locale = defaultLocale): Promise<Project | null> {
     if (isDummyDataEnabled) {
-        const projects = projectListSchema.parse(await loadDummyProjects()).projects;
+        const projects = projectListSchema.parse(await loadDummyProjects(locale)).projects;
         return projects.find((project) => project.slug === slug) ?? null;
     }
 
-    const response = await fetch(projectsUrl(`/projects/${encodeURIComponent(slug)}`));
+    const response = await fetch(projectsUrl(`/projects/${encodeURIComponent(slug)}?lang=${locale}`));
 
     // Ein unbekannter oder unsichtbarer Slug ist kein Fehler, sondern "nicht da" —
     // die Detailseite zeigt dafuer ihren eigenen Nicht-gefunden-Zustand.
