@@ -14,7 +14,7 @@
       "name": "Bäckerei Sonnenkorn",
       "slug": "baeckerei-sonnenkorn",
       "shortDescription": "Webseite mit Vorbestellung für eine ausgedachte Landbäckerei, inklusive Filialfinder.",
-      "description": "Ausgedachtes Kundenprojekt: neue Webseite mit Online-Vorbestellung, Filialfinder und Pflege der Öffnungszeiten über ein kleines Backend. Dummy-Daten für die lokale Entwicklung.",
+      "description": "Ausgedachtes Kundenprojekt: neue Webseite mit Online-Vorbestellung, Filialfinder und Pflege der Öffnungszeiten über ein kleines Backend. Dummy-Daten für die lokale Entwicklung.\n\n## Umsetzung\n\n- **Online-Vorbestellung** mit Abholzeitfenster\n- Pflege von Sortiment und Öffnungszeiten durch das Team\n- Optimiert für Smartphones\n\n> Ausgedachtes Beispiel für die Markdown-Darstellung.",
       "category": "website",
       "techStack": [
         "Next.js",
@@ -52,7 +52,15 @@
           "alt": null,
           "sortOrder": 1
         }
-      ]
+      ],
+      "translations": {
+        "en": {
+          "shortDescription": "Website with pre-ordering for a fictional country bakery, including a branch finder.",
+          "description": "Fictional client project: new website with online pre-ordering, branch finder and opening hours maintained through a small backend. Dummy data for local development.\n\n## Implementation\n\n- **Online pre-ordering** with pickup time slots\n- Product range and opening hours maintained by the team\n- Optimised for smartphones\n\n> Fictional example for the Markdown rendering.",
+          "role": "Full Stack",
+          "liveLabel": null
+        }
+      }
     },
     {
       "status": "active",
@@ -91,7 +99,15 @@
         "alt": null,
         "sortOrder": 0
       },
-      "screenshots": []
+      "screenshots": [],
+      "translations": {
+        "en": {
+          "shortDescription": "Fictional job dashboard for a car repair shop.",
+          "description": "Fictional client project: overview of open jobs, appointments and spare parts. Dummy data for local development.",
+          "role": null,
+          "liveLabel": null
+        }
+      }
     },
     {
       "status": "active",
@@ -122,7 +138,15 @@
       "isClientProject": false,
       "sortOrder": 3,
       "cover": null,
-      "screenshots": []
+      "screenshots": [],
+      "translations": {
+        "en": {
+          "shortDescription": "Fictional open-source tool for Docker deployments.",
+          "description": "Fictional personal project with a public repository. Dummy data for local development.",
+          "role": null,
+          "liveLabel": null
+        }
+      }
     },
     {
       "status": "active",
@@ -159,7 +183,15 @@
         "alt": null,
         "sortOrder": 0
       },
-      "screenshots": []
+      "screenshots": [],
+      "translations": {
+        "en": {
+          "shortDescription": null,
+          "description": null,
+          "role": null,
+          "liveLabel": null
+        }
+      }
     }
   ]
 }

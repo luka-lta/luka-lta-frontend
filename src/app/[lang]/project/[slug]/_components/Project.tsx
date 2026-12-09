@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { motion } from "framer-motion"
 import { ArrowLeft, CircleDot, ExternalLink, GitFork, Globe, Star } from "lucide-react"
 import { LuGithub } from "react-icons/lu"
@@ -14,12 +15,17 @@ import { useLocalizedPath } from "@/i18n/useLocale"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import { useGithubStats } from "@/app/[lang]/project/[slug]/_lib/useGithubStats"
 import { useTranslation } from "react-i18next"
+import ProjectNavigation from "@/app/[lang]/project/[slug]/_components/ProjectNavigation"
+import type { ProjectNeighbours } from "@/app/[lang]/project/[slug]/_lib/findNeighbours"
 
 interface ProjectProps {
     project: ProjectData
+    /** Serverseitig gerenderte Beschreibung (Markdown), siehe ProjectDescription */
+    description: ReactNode
+    neighbours: ProjectNeighbours
 }
 
-function Project({ project }: ProjectProps) {
+function Project({ project, description, neighbours }: ProjectProps) {
     const localizedPath = useLocalizedPath()
     const { t } = useTranslation()
 
@@ -175,9 +181,7 @@ function Project({ project }: ProjectProps) {
                             <h2 className="case-label mb-4 text-muted-foreground">
                                 {t('project_page.about')}
                             </h2>
-                            <p className="max-w-[68ch] text-lg leading-relaxed text-foreground/90">
-                                {project.description}
-                            </p>
+                            {description}
                         </motion.div>
 
                         {/* Sidebar */}
@@ -239,6 +243,8 @@ function Project({ project }: ProjectProps) {
                             </div>
                         </motion.div>
                     </div>
+
+                    <ProjectNavigation previous={neighbours.previous} next={neighbours.next} />
                 </motion.div>
             </div>
 
