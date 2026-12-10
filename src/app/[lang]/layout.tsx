@@ -7,43 +7,8 @@ import { themeInitScript } from '@/components/theme/themeScript';
 import { createI18n } from '@/i18n/i18n';
 import { locales, parseLocale } from '@/i18n/locale';
 import { BASE_URL, buildPageMetadata, SITE_NAME } from '@/lib/metadata';
+import { buildSiteGraph, serializeJsonLd } from '@/lib/structuredData';
 import '@/app/globals.css';
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      name: 'Luka Liebenthal',
-      jobTitle: 'Freelance Full Stack Developer',
-      url: `${BASE_URL}/`,
-      description: 'Founder of Luka Dev Studio. Freelance Full Stack Web Developer specializing in websites, '
-        + 'landing pages, and web application development for businesses.',
-      email: 'info@luka-lta.dev',
-      address: {
-        '@type': 'PostalAddress',
-        addressCountry: 'DE',
-      },
-      sameAs: [
-        'https://github.com/luka-lta',
-        'https://www.linkedin.com/in/luka-liebenthal-aa047931b/',
-      ],
-    },
-    {
-      '@type': 'Service',
-      name: 'Freelance Web Development',
-      provider: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-      },
-      serviceType: 'Web Development',
-      areaServed: 'DE',
-      description: 'Custom websites, landing pages, and web application development with ongoing maintenance '
-        + 'and support.',
-      url: `${BASE_URL}/`,
-    },
-  ],
-};
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -80,6 +45,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
 export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const locale = parseLocale((await params).lang);
   if (locale === null) notFound();
+  const { t } = createI18n(locale);
+  const structuredData = buildSiteGraph(locale, t('seo.default_description'));
 
   return (
     <html lang={locale} className={`dark ${sora.variable} ${dmMono.variable}`} suppressHydrationWarning>
@@ -89,7 +56,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
         <Providers locale={locale}>{children}</Providers>
         {process.env.VITE_SCRIPT_URL && (
