@@ -6,6 +6,7 @@ import ProjectDescription from './_components/ProjectDescription';
 import { fetchProject, fetchProjects } from '@/lib/projects/api';
 import { parseLocale } from '@/i18n/locale';
 import { buildPageMetadata } from '@/lib/metadata';
+import { buildProjectGraph, serializeJsonLd } from '@/lib/structuredData';
 import { markdownToPlainText } from './_lib/markdownToPlainText';
 import { findNeighbours } from './_lib/findNeighbours';
 import type { Locale } from '@/i18n/locale';
@@ -29,6 +30,13 @@ async function loadNeighbourCandidates(locale: Locale): Promise<ProjectData[]> {
   }
 }
 
+/** Kurzbeschreibung, sonst die Langbeschreibung als Klartext; für Meta-Description und JSON-LD */
+function summarize(project: ProjectData): string | undefined {
+  if (project.shortDescription !== null) return project.shortDescription;
+  if (project.description !== null) return markdownToPlainText(project.description);
+  return undefined;
+}
+
 export async function generateStaticParams() {
   try {
     const projects = await fetchProjects();
@@ -49,8 +57,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/project/[s
   return buildPageMetadata({
     locale,
     title: project.name,
-    description: project.shortDescription
-      ?? (project.description !== null ? markdownToPlainText(project.description) : undefined),
+    description: summarize(project),
     path: `/project/${project.slug}`,
     image: project.cover?.url ?? project.screenshots[0]?.url ?? project.logo?.url,
   });
@@ -68,5 +75,12 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/project
     ? <ProjectDescription markdown={project.description} />
     : null;
 
-  return <Project project={project} description={description} neighbours={findNeighbours(projects, project.slug)} />;
+  const structuredData = buildProjectGraph({ locale, project, description: summarize(project) });
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
+      <Project project={project} description={description} neighbours={findNeighbours(projects, project.slug)} />
+    </>
+  );
 }
