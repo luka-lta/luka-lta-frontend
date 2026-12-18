@@ -1,7 +1,7 @@
 "use client"
 
 import type { ComponentType } from "react"
-import { BarChart3, Cookie, Mail, MousePointerClick, Scale, Server, Type, UserRound } from "lucide-react"
+import { Activity, BarChart3, Cookie, Mail, Megaphone, MousePointerClick, Scale, Server, ShoppingBag, Smartphone, Type, UserRound } from "lucide-react"
 import { LuGithub } from "react-icons/lu"
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { GlassCard } from "@/components/vitrine/GlassCard"
@@ -32,6 +32,10 @@ const sections: PolicySection[] = [
     { key: "github", icon: LuGithub, link: { href: "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", label: "GitHub General Privacy Statement" } },
     { key: "storage", icon: Cookie },
     { key: "fonts", icon: Type },
+    { key: "dj_guide", icon: Smartphone },
+    { key: "dj_guide_firebase", icon: Activity, link: { href: "https://firebase.google.com/support/privacy", label: "firebase.google.com/support/privacy" } },
+    { key: "dj_guide_ads", icon: Megaphone, link: { href: "https://policies.google.com/technologies/ads", label: "policies.google.com/technologies/ads" } },
+    { key: "dj_guide_purchases", icon: ShoppingBag },
     { key: "rights", icon: Scale, link: { href: `mailto:${CONTACT_EMAIL}`, label: CONTACT_EMAIL } },
 ]
 
