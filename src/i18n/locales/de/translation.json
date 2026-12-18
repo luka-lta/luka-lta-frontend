@@ -240,7 +240,7 @@
       "controller": {
         "title": "Verantwortlicher",
         "paragraphs": [
-          "Verantwortlich für die Datenverarbeitung auf dieser Webseite im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:"
+          "Verantwortlich für die Datenverarbeitung auf dieser Webseite und in der App „DJ Guide – Pioneer & Rekordbox“ (im Folgenden „DJ Guide“) im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:"
         ]
       },
       "hosting": {
@@ -260,8 +260,11 @@
       "analytics": {
         "title": "Reichweitenmessung (Trackspire)",
         "paragraphs": [
-          "Zur Reichweitenmessung nutze ich Trackspire, ein von mir selbst betriebenes Analyse-Werkzeug. Es erfasst Seitenaufrufe, die verweisende Seite, Browser- und Geräteangaben sowie Klicks auf gekennzeichnete Elemente wie Kontakt- oder Projekt-Links. Die Daten werden nicht an Dritte weitergegeben.",
-          "Ich nutze die Auswertung, um zu verstehen, welche Inhalte gelesen werden, und die Webseite zu verbessern. Rechtsgrundlage ist mein berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen."
+          "Zur Reichweitenmessung nutze ich auf dieser Webseite und in der App DJ Guide Trackspire, ein von mir selbst betriebenes Analyse-Werkzeug. Die Daten werden nicht an Dritte weitergegeben.",
+          "Auf der Webseite erfasst Trackspire Seitenaufrufe, die verweisende Seite, Browser- und Geräteangaben sowie Klicks auf gekennzeichnete Elemente wie Kontakt- oder Projekt-Links.",
+          "In DJ Guide erfasst Trackspire aufgerufene Bereiche der App, Aktionen wie geöffnete Lektionen oder Tools, App-Version, Betriebssystem, Gerätetyp, Sprache und Bildschirmgröße. Aus der IP-Adresse wird der ungefähre Standort (Land, Region, Stadt) ermittelt; die IP-Adresse selbst wird nicht gespeichert. Die App legt dafür nichts auf Ihrem Gerät ab: Die zufällige Kennung gilt nur, solange die App läuft, ein erneuter Start zählt als neuer Besuch.",
+          "Anfragen an Trackspire laufen über das Netzwerk von Cloudflare, Inc. (USA), das die Verbindung absichert und weiterleitet. Eine Verarbeitung in den USA ist dabei möglich.",
+          "Ich nutze die Auswertung, um zu verstehen, welche Inhalte gelesen und welche Teile der App genutzt werden, und um beides zu verbessern. Rechtsgrundlage ist mein berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen."
         ]
       },
       "redirect": {
@@ -292,10 +295,43 @@
           "Die verwendeten Schriftarten (Sora, DM Mono) werden von dieser Webseite selbst ausgeliefert. Beim Laden der Seite findet keine Verbindung zu Google oder anderen Schriftanbietern statt."
         ]
       },
+      "dj_guide": {
+        "title": "App DJ Guide",
+        "paragraphs": [
+          "DJ Guide ist meine App für iOS und Android, die beim Einstieg mit Pioneer-DJ-Pulten und rekordbox hilft. Ihre Einstellungen (Pult, Erfahrung, Erinnerungszeit), Ihr Lernfortschritt und Ihre Lesezeichen werden nur lokal auf Ihrem Gerät gespeichert und nicht an mich übertragen.",
+          "Tägliche Erinnerungen plant die App als lokale Mitteilungen auf Ihrem Gerät; dafür wird kein Server genutzt. Sie können sie in der App oder in den Systemeinstellungen jederzeit ausschalten.",
+          "Welche weiteren Dienste die App nutzt, beschreiben die folgenden Abschnitte. Die Reichweitenmessung mit Trackspire ist oben beschrieben."
+        ]
+      },
+      "dj_guide_firebase": {
+        "title": "DJ Guide: Nutzungsstatistik und Absturzberichte (Firebase)",
+        "paragraphs": [
+          "Nur wenn Sie in der App zustimmen, nutzt DJ Guide Google Analytics for Firebase und Firebase Crashlytics der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Ohne Zustimmung sind beide ausgeschaltet.",
+          "Erfasst werden aufgerufene Bereiche und Aktionen in der App (zum Beispiel geöffnete Lektionen, Quiz-Ergebnisse, genutzte Tools, Kaufversuche), Ihre gewählten Einstellungen zu Pult und Erfahrung, Absturzberichte mit technischem Ablauf, App-Version, Betriebssystem, Gerätetyp, Sprache und der aus der IP-Adresse ermittelte ungefähre Standort. Dazu speichert Firebase eine zufällige App-Instanz-ID auf Ihrem Gerät. Name, E-Mail-Adresse oder Werbe-ID werden dafür nicht erhoben.",
+          "Ich nutze die Daten, um zu verstehen, wie die App genutzt wird, und um Fehler zu beheben. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können sie jederzeit mit Wirkung für die Zukunft in den Einstellungen der App unter „Nutzungsstatistik“ widerrufen.",
+          "Google kann die Daten auch in den USA verarbeiten. Google ist nach dem EU-US Data Privacy Framework zertifiziert, auf dessen Grundlage ein angemessenes Datenschutzniveau besteht (Art. 45 DSGVO). Weitere Informationen bei Google:"
+        ]
+      },
+      "dj_guide_ads": {
+        "title": "DJ Guide: Werbung (Google AdMob)",
+        "paragraphs": [
+          "In der kostenlosen Version zeigt DJ Guide Werbung über Google AdMob der Google Ireland Limited. Beim ersten Start fragt die App über die Einwilligungsverwaltung von Google (User Messaging Platform), ob Werbung personalisiert werden darf; auf iOS zeigt das System zusätzlich die Abfrage zum App-übergreifenden Tracking. Ihre Auswahl können Sie in der App jederzeit über die Datenschutzoptionen ändern.",
+          "Mit Ihrer Einwilligung verarbeitet Google dafür Ihre Werbe-ID (IDFA bzw. Android-Werbe-ID), IP-Adresse, Geräte- und App-Angaben sowie Interaktionen mit Anzeigen, um personalisierte Werbung auszuspielen und auszuwerten. Ohne Einwilligung zeigt AdMob nicht personalisierte Werbung; dabei werden Geräte- und App-Angaben sowie die IP-Adresse weiterhin verarbeitet, um die Anzeige auszuliefern, Betrug zu verhindern und Reichweiten zu zählen.",
+          "Rechtsgrundlage für personalisierte Werbung ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), für nicht personalisierte Werbung mein berechtigtes Interesse an der Finanzierung der kostenlosen Version (Art. 6 Abs. 1 lit. f DSGVO). Mit DJ Guide Pro wird keine Werbung angezeigt. Eine Verarbeitung in den USA ist möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen bei Google:"
+        ]
+      },
+      "dj_guide_purchases": {
+        "title": "DJ Guide: In-App-Käufe",
+        "paragraphs": [
+          "DJ Guide Pro kaufen Sie über den App Store von Apple (Apple Distribution International Ltd., Irland) bzw. über Google Play (Google Ireland Limited). Zahlung, Abrechnung und Verwaltung des Abos übernehmen Apple bzw. Google nach ihren eigenen Datenschutzbestimmungen; ich erhalte keine Zahlungsdaten.",
+          "Die App erfährt vom jeweiligen Store nur, ob und welches Pro-Paket aktiv ist, und speichert das auf Ihrem Gerät. Rechtsgrundlage ist die Erfüllung des Kaufvertrags (Art. 6 Abs. 1 lit. b DSGVO)."
+        ]
+      },
       "rights": {
         "title": "Ihre Rechte",
         "paragraphs": [
           "Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO). Verarbeitungen auf Grundlage eines berechtigten Interesses können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen (Art. 21 DSGVO).",
+          "Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO), in DJ Guide direkt in den Einstellungen.",
           "Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen.",
           "Für alle Anliegen zum Datenschutz genügt eine E-Mail an:"
         ]

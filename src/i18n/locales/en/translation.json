@@ -240,7 +240,7 @@
       "controller": {
         "title": "Controller",
         "paragraphs": [
-          "The controller responsible for data processing on this website within the meaning of the General Data Protection Regulation (GDPR) is:"
+          "The controller responsible for data processing on this website and in the app “DJ Guide – Pioneer & Rekordbox” (“DJ Guide”) within the meaning of the General Data Protection Regulation (GDPR) is:"
         ]
       },
       "hosting": {
@@ -260,8 +260,11 @@
       "analytics": {
         "title": "Audience measurement (Trackspire)",
         "paragraphs": [
-          "For audience measurement I use Trackspire, an analytics tool I operate myself. It records page views, the referring page, browser and device information and clicks on marked elements such as contact or project links. The data is not passed on to third parties.",
-          "I use the analysis to understand which content is read and to improve the website. The legal basis is my legitimate interest in doing so (Art. 6(1)(f) GDPR). You can object to this processing at any time."
+          "For audience measurement on this website and in the DJ Guide app I use Trackspire, an analytics tool I operate myself. The data is not passed on to third parties.",
+          "On the website, Trackspire records page views, the referring page, browser and device information and clicks on marked elements such as contact or project links.",
+          "In DJ Guide, Trackspire records the parts of the app you open, actions such as opened lessons or tools, app version, operating system, device type, language and screen size. Your approximate location (country, region, city) is derived from the IP address; the IP address itself is not stored. The app stores nothing on your device for this: the random identifier only lasts while the app is running, and every new start counts as a new visit.",
+          "Requests to Trackspire pass through the network of Cloudflare, Inc. (USA), which secures and forwards the connection. Processing in the USA is possible.",
+          "I use the analysis to understand which content is read and which parts of the app are used, and to improve both. The legal basis is my legitimate interest in doing so (Art. 6(1)(f) GDPR). You can object to this processing at any time."
         ]
       },
       "redirect": {
@@ -292,10 +295,43 @@
           "The fonts used (Sora, DM Mono) are served by this website itself. Loading the page does not connect to Google or any other font provider."
         ]
       },
+      "dj_guide": {
+        "title": "DJ Guide app",
+        "paragraphs": [
+          "DJ Guide is my app for iOS and Android that helps you get started with Pioneer DJ controllers and rekordbox. Your settings (controller, experience, reminder time), your learning progress and your bookmarks are only stored locally on your device and are not sent to me.",
+          "Daily reminders are scheduled as local notifications on your device; no server is used for them. You can switch them off at any time in the app or in your system settings.",
+          "The following sections describe the other services the app uses. Audience measurement with Trackspire is described above."
+        ]
+      },
+      "dj_guide_firebase": {
+        "title": "DJ Guide: usage statistics and crash reports (Firebase)",
+        "paragraphs": [
+          "Only if you agree in the app does DJ Guide use Google Analytics for Firebase and Firebase Crashlytics by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Without your consent both are switched off.",
+          "They record the parts of the app you open and your actions (for example opened lessons, quiz results, tools used, purchase attempts), your chosen controller and experience settings, crash reports with the technical sequence of events, app version, operating system, device type, language and the approximate location derived from your IP address. For this, Firebase stores a random app instance ID on your device. No name, email address or advertising ID is collected for this.",
+          "I use the data to understand how the app is used and to fix errors. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). You can withdraw it at any time with effect for the future in the app settings under “Usage statistics”.",
+          "Google may also process the data in the USA. Google is certified under the EU-US Data Privacy Framework, on the basis of which an adequate level of data protection exists (Art. 45 GDPR). More information from Google:"
+        ]
+      },
+      "dj_guide_ads": {
+        "title": "DJ Guide: advertising (Google AdMob)",
+        "paragraphs": [
+          "In the free version, DJ Guide shows ads via Google AdMob by Google Ireland Limited. On first launch, the app asks via Google's consent management (User Messaging Platform) whether ads may be personalised; on iOS the system additionally shows the request for cross-app tracking. You can change your choice at any time via the privacy options in the app.",
+          "With your consent, Google processes your advertising ID (IDFA or Android advertising ID), IP address, device and app information and interactions with ads to deliver and measure personalised ads. Without consent, AdMob shows non-personalised ads; device and app information and the IP address are still processed to deliver the ad, prevent fraud and count reach.",
+          "The legal basis for personalised ads is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), for non-personalised ads my legitimate interest in financing the free version (Art. 6(1)(f) GDPR). DJ Guide Pro shows no ads. Processing in the USA is possible; Google is certified under the EU-US Data Privacy Framework. More information from Google:"
+        ]
+      },
+      "dj_guide_purchases": {
+        "title": "DJ Guide: in-app purchases",
+        "paragraphs": [
+          "You buy DJ Guide Pro through Apple's App Store (Apple Distribution International Ltd., Ireland) or Google Play (Google Ireland Limited). Payment, billing and subscription management are handled by Apple or Google under their own privacy policies; I do not receive any payment data.",
+          "The app only learns from the store whether and which Pro package is active and stores this on your device. The legal basis is the performance of the purchase contract (Art. 6(1)(b) GDPR)."
+        ]
+      },
       "rights": {
         "title": "Your rights",
         "paragraphs": [
           "You have the right of access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR) and data portability (Art. 20 GDPR). You can object to processing based on legitimate interest on grounds relating to your particular situation (Art. 21 GDPR).",
+          "You can withdraw any consent you have given at any time with effect for the future (Art. 7(3) GDPR), in DJ Guide directly in the settings.",
           "You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the State Commissioner for Data Protection of Lower Saxony.",
           "For any data protection request, an email to this address is enough:"
         ]
