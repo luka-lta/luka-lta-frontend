@@ -19,20 +19,55 @@ interface CaseProps {
     featured?: boolean
 }
 
+interface CasePlateProps {
+    project: Project
+    sizes: string
+}
+
+/**
+ * Bildfläche einer Vitrine. Das Cover ist genau für diese Darstellung gedacht und hat Vorrang.
+ * Ohne Cover steht das Logo zentriert auf der Fläche, beim Hovern (bzw. Fokus) blendet der
+ * erste Screenshot darüber. Ohne Logo bleibt der Screenshot als einziges Bild.
+ */
+function CasePlate({ project, sizes }: CasePlateProps) {
+    const screenshot = project.screenshots[0] ?? null
+
+    if (project.cover) {
+        return <Image src={project.cover.url} alt={project.name} fill sizes={sizes} className="object-cover" />
+    }
+
+    if (!project.logo) {
+        if (!screenshot) return null
+        return <Image src={screenshot.url} alt={project.name} fill sizes={sizes} className="object-cover" />
+    }
+
+    return (
+        <>
+            <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative aspect-square w-1/4">
+                    <Image src={project.logo.url} alt={project.name} fill sizes="25vw" className="object-contain" />
+                </div>
+            </div>
+            {screenshot && (
+                <Image
+                    src={screenshot.url}
+                    alt={screenshot.alt ?? ""}
+                    fill
+                    sizes={sizes}
+                    className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none"
+                />
+            )}
+        </>
+    )
+}
+
 function ProjectCase({ project, featured = false }: CaseProps) {
     const localizedPath = useLocalizedPath()
     const projectPath = localizedPath(`/project/${project.slug}`)
     const { t } = useTranslation()
-    // Reihenfolge nach Eignung: Cover ist fuer genau diese Darstellung gedacht,
-    // der Screenshot ist das naechstbeste echte Bild, das Logo der Rueckfall --
-    // besser als eine leere Flaeche, und beim Anlegen im Dashboard ist das Logo
-    // das Bild, das man zuerst hochlaedt.
-    const imageUrl =
-        project.cover?.url ?? project.screenshots[0]?.url ?? project.logo?.url ?? null
-
     const stack = project.techStack.slice(0, MAX_STACK_ITEMS).join(" · ")
     // Ohne Bild trägt das Schild die Vitrine allein, statt einer leeren Glasfläche
-    const hasImage = imageUrl !== null
+    const hasImage = project.cover !== null || project.logo !== null || project.screenshots.length > 0
     const isWide = featured && hasImage
 
     return (
@@ -41,14 +76,11 @@ function ProjectCase({ project, featured = false }: CaseProps) {
                 isWide ? 'lg:grid-cols-11 lg:gap-8' : ''
             }`}
         >
-            {imageUrl && (
+            {hasImage && (
                 <div className={`vitrine-plate relative aspect-16/10 overflow-hidden rounded-xl ${isWide ? 'lg:col-span-7' : ''}`}>
-                    <Image
-                        src={imageUrl}
-                        alt={project.name}
-                        fill
+                    <CasePlate
+                        project={project}
                         sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-                        className="object-cover"
                     />
                 </div>
             )}
