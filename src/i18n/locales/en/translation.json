@@ -234,7 +234,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated: December 2026",
+    "updated": "Last updated: January 2027",
     "toc_title": "Contents",
     "sections": {
       "controller": {
@@ -262,7 +262,7 @@
         "paragraphs": [
           "For audience measurement on this website and in the DJ Guide app I use Trackspire, an analytics tool I operate myself. The data is not passed on to third parties.",
           "On the website, Trackspire records page views, the referring page, browser and device information and clicks on marked elements such as contact or project links.",
-          "In DJ Guide, Trackspire records the parts of the app you open, actions such as opened and completed lessons, quiz answers and results, learning streaks or tools used, search terms entered in the app, your choices for controller, experience and reminders, purchase attempts and purchases (selected Pro plan, price and currency, no payment details), app version, operating system, device model and type, language and screen size. The data is sent to api.trackspire.eu. Your approximate location (country, region, city) is derived from the IP address; the IP address itself is not stored. The app stores nothing on your device for this: the random identifier only lasts while the app is running, and every new start counts as a new visit.",
+          "In DJ Guide, Trackspire records the parts of the app you open, actions such as opened and completed lessons, quiz answers and results, learning streaks or tools used, search terms entered in the app, your choices for controller, experience and reminders, purchase attempts and purchases (selected Pro plan, price and currency, no payment details), app version, operating system, device model and type, language and screen size. The data is sent to api.trackspire.eu. Your approximate location (country, region, city) is derived from the IP address; the IP address itself is not stored. The app stores nothing on your device for this and sends no device or installation identifier. To count visitors, the server creates a check value (hash) from the IP address and app and device information, which changes every day. You are therefore recognised within one day, but not across several days.",
           "Requests to Trackspire pass through the network of Cloudflare, Inc. (USA), which secures and forwards the connection. Processing in the USA is possible.",
           "I use the analysis to understand which content is read and which parts of the app are used, and to improve both. The legal basis is my legitimate interest in doing so (Art. 6(1)(f) GDPR). You can object to this processing at any time."
         ]
